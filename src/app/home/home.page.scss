@@ -1,27 +1,125 @@
-#container {
+.inicio {
+  --background: var(--swap-fondo, #f5f1eb);
+  --color: var(--swap-texto, #222222);
+}
+
+.contenido {
+  min-height: 100%;
+  width: 100%;
+  padding: 40px 35px 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  margin-bottom: 45px;
+
+  img {
+    width: 190px;
+    height: 190px;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.formulario {
+  width: 100%;
+  max-width: 360px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.formulario label {
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--swap-texto, #222222);
+  margin-bottom: 18px;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.formulario input {
+  width: 100%;
+  height: 43px;
+  border: 1px solid var(--swap-borde, #333333);
+  border-radius: 25px;
+  background: var(--swap-campo, #ffffff);
+  padding: 0 15px;
+  font-size: 11px;
+  color: var(--swap-texto, #222222);
+  outline: none;
+  margin-bottom: 24px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+.formulario input:focus {
+  border-color: var(--swap-naranja, #ed5028);
 }
 
-#container a {
+.formulario input::placeholder {
+  color: var(--swap-secundario, #777777);
+  opacity: 1;
+}
+
+
+.enlaces {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: -5px;
+}
+
+.enlaces a {
+  font-size: 11px;
+  color: var(--swap-naranja, #ed5028);
   text-decoration: none;
+  cursor: pointer;
 }
+
+.mensaje-error {
+  color: #c83b31;
+  font-size: 12px;
+  text-align: center;
+  margin: 18px 0 -35px;
+}
+
+.boton {
+  width: 100%;
+  height: 43px;
+  border: none;
+  border-radius: 25px;
+  background: var(--swap-rosa, #ffc7b7);
+  color: var(--swap-texto-rosa, #ae240a);
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 65px;
+  cursor: pointer;
+}
+
+.boton:active {
+  transform: scale(0.98);
+}
+
+@media (max-height: 650px) {
+
+  .contenido {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+
+  .logo {
+    margin-bottom: 25px;
+
+    img {
+      width: 145px;
+      height: 145px;
+    }
+  }
+
+  .boton {
+    margin-top: 35px;
+  }
+
+}
+

@@ -1,0 +1,297 @@
+<ion-content class="principal">
+  <div class="contenido">
+    <div class="cabecera">
+      <p class="ubicacion">Sevilla · Andalucía</p>
+
+      <div class="titulo">
+        <div class="texto-titulo">
+          <h1>Descubre</h1>
+          <p>tu próximo look</p>
+        </div>
+
+        <div class="acciones-cabecera">
+          <button
+            type="button"
+            class="boton-campana"
+            aria-label="Ver notificaciones"
+            [attr.aria-expanded]="mostrarNotificaciones"
+            (click)="abrirNotificaciones()">
+            <ion-icon name="notifications-outline"></ion-icon>
+            @if (numeroAvisos > 0) {
+              <span class="contador-avisos">
+                {{ numeroAvisos }}
+              </span>
+            }
+
+          </button>
+          <img
+            class="logo-principal"
+            src="assets/icon/logo.png"
+            alt="Logo de SwapCloset">
+        </div>
+      </div>
+
+      <div class="buscador">
+        <input
+          type="text"
+          placeholder=""
+          aria-label="Buscar prendas"
+          [value]="busqueda"
+          (input)="buscar($event)">
+        <ion-icon name="search-outline"></ion-icon>
+      </div>
+    </div>
+
+    <div class="filtros">
+      <div class="categorias">
+        @for (categoria of categorias; track categoria) {
+          <button
+            type="button"
+            [class.activo]="categoriaSeleccionada === categoria"
+            (click)="elegirCategoria(categoria)">
+            {{ categoria }}
+          </button>
+        }
+      </div>
+
+      <div class="tallas">
+        <button
+          type="button"
+          [class.activo]="categoriaSeleccionada === 'Accesorios'"
+          (click)="elegirCategoria('Accesorios')">
+          Accesorios
+        </button>
+
+        @for (talla of tallas; track talla) {
+          <button
+            type="button"
+            [class.activo]="tallaSeleccionada === talla"
+            (click)="elegirTalla(talla)">
+            {{ talla }}
+          </button>
+        }
+
+        <button
+          type="button"
+          class="ciudad"
+          [class.activo]="mostrarCiudades || ciudadSeleccionada !== ''"
+          (click)="abrirCiudades()">
+          Ciudad
+        </button>
+      </div>
+
+      @if (mostrarCiudades) {
+        <div class="ciudades">
+          @for (ciudad of ciudades; track ciudad) {
+            <button
+              type="button"
+              [class.elegida]="ciudadSeleccionada === ciudad"
+              (click)="elegirCiudad(ciudad)">
+              {{ ciudad }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <section class="banner-outfit">
+      <div class="icono-banner-outfit">
+        👕
+      </div>
+
+
+      <div class="texto-banner-outfit">
+        <h2>Crea tu outfit</h2>
+        <p> Combina prendas y guarda tus looks favoritos.</p>
+      </div>
+
+      <a
+        class="boton-banner-outfit"
+        routerLink="/outfit">
+        Crear outfit
+        <span aria-hidden="true">›</span>
+      </a>
+    </section>
+
+    <section class="seccion-afines">
+      <div class="cabecera-afines">
+        <div>
+          <h2>Personas para ti</h2>
+          <p>Descubre usuarios con gustos similares</p>
+        </div>
+      </div>
+
+      <div class="lista-afines">
+        @for (usuario of usuariosAfines; track usuario.id) {
+          <article class="tarjeta-afin">
+            <img
+              class="foto-afin"
+              [src]="usuario.foto"
+              [alt]="usuario.nombre">
+
+            <h3>{{ usuario.nombre }}</h3>
+
+            <p class="ciudad-afin">
+              {{ usuario.ciudad }}
+            </p>
+
+            <div class="estilos-afines">
+              @for (estilo of usuario.estilos; track estilo) {
+                <span>{{ estilo }}</span>
+              }
+            </div>
++
+            <a
+              class="boton-ver-perfil"
+              [routerLink]="['/usuario', usuario.id]">
+
+              Ver perfil
+            </a>
+          </article>
+        }
+      </div>
+    </section>
+
+    <div class="seccion">
+      <h3>{{ categoriaSeleccionada }}</h3>
+
+      <div class="resumen-prendas">
+        <p>
+          {{ prendasFiltradas.length }} prendas disponibles
+        </p>
+
+        <a class="enlace-favoritos" routerLink="/favoritos">
+          <ion-icon name="heart"></ion-icon>
+          Mis favoritos ({{ numeroFavoritos }})
+        </a>
+      </div>
+
+      <div class="prendas">
+        @for (prenda of prendasFiltradas; track prenda.id) {
+          <div
+            class="tarjeta"
+            [routerLink]="['/detalle', prenda.id]">
+
+            <img
+              [src]="prenda.imagen"
+              [alt]="prenda.nombre">
+
+            <!-- CORAZON DE FAVORITOS -->
+            <button
+              type="button"
+              class="boton-favorito"
+              [class.es-favorito]="esFavorita(prenda.id)"
+              [attr.aria-label]="esFavorita(prenda.id)
+                ? 'Quitar de favoritos'
+                : 'Añadir a favoritos'"
+              [attr.aria-pressed]="esFavorita(prenda.id)"
+              (click)="cambiarFavorito(prenda.id, $event)">
+
+              <ion-icon
+                [name]="esFavorita(prenda.id)
+                  ? 'heart'
+                  : 'heart-outline'">
+              </ion-icon>
+            </button>
+
+            <div class="datos">
+              <p class="nombre">
+                {{ prenda.nombre }}
+              </p>
+
+              <p class="detalle">
+                {{ prenda.tipo }} · {{ prenda.talla }}
+              </p>
+            </div>
+          </div>
+
+        } @empty {
+          <p class="sin-prendas">
+            No hay prendas disponibles.
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+@if (mostrarNotificaciones) {
+
+  <div
+    class="fondo-notificaciones"
+    (click)="cerrarNotificaciones()">
+  </div>
+
+  <section
+    class="panel-notificaciones"
+    aria-label="Notificaciones">
+
+    <div class="cabecera-notificaciones">
+
+      <h2>Notificaciones</h2>
+
+      <button
+        type="button"
+        aria-label="Cerrar notificaciones"
+        (click)="cerrarNotificaciones()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <p class="subtitulo-notificaciones">
+      Avisos de tu actividad en SwapCloset
+    </p>
+
+    @for (aviso of avisos; track aviso.id) {
+      <a
+        class="aviso-item"
+        [routerLink]="aviso.ruta"
+        (click)="cerrarNotificaciones()">
+
+        <div class="icono-aviso">
+          <ion-icon [name]="aviso.icono"></ion-icon>
+        </div>
+
+        <div class="texto-aviso">
+          <strong>{{ aviso.titulo }}</strong>
+          <p>{{ aviso.descripcion }}</p>
+          <span>Ver conversación</span>
+        </div>
+      </a>
+    } @empty {
+      <div class="sin-avisos">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <strong>Todo al día</strong>
+        <p>No tienes notificaciones pendientes.</p>
+      </div>
+    }
+  </section>
+}
+
+<div class="menu">
+
+  <div class="opcion seleccionada">
+    <ion-icon name="search-outline"></ion-icon>
+    <span>Explorar</span>
+  </div>
+
+  <a class="opcion" routerLink="/chats">
+    <ion-icon name="chatbubble-outline"></ion-icon>
+    <span>Chats</span>
+  </a>
+
+  <button
+    type="button"
+    class="anadir"
+    routerLink="/publicar-prenda"
+    aria-label="Publicar prenda">
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+  <a class="opcion" routerLink="/perfil">
+    <ion-icon name="person-outline"></ion-icon>
+    <span>Perfil</span>
+  </a>
+</div>
+
+

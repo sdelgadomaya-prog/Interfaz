@@ -1,0 +1,151 @@
+<ion-content class="pagina-solicitudes">
+  <main class="contenido-solicitudes">
+    <header class="cabecera-solicitudes">
+
+      <a
+        routerLink="/perfil"
+        class="volver-solicitudes"
+        aria-label="Volver al perfil">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </a>
+
+      <div class="titulo-solicitudes">
+        <h1>Mis solicitudes</h1>
+        <p>Gestiona tus préstamos e intercambios</p>
+      </div>
+
+      <img
+        class="logo-solicitudes"
+        src="assets/icon/logo.png"
+        alt="SwapCloset">
+
+    </header>
+    <div class="bandejas-solicitudes">
+
+      <button
+        type="button"
+        [class.activa]="bandeja === 'recibidas'"
+        (click)="cambiarBandeja('recibidas')"> Recibidas
+
+        @if (recibidasPendientes > 0) {
+          <span class="numero-pendientes">
+            {{ recibidasPendientes }}
+          </span>
+        }
+      </button>
+
+      <button
+        type="button"
+        [class.activa]="bandeja === 'enviadas'"
+        (click)="cambiarBandeja('enviadas')"> Enviadas
+      </button>
+    </div>
+
+    <div class="filtros-solicitudes">
+      <button
+        [class.activo]="filtro === 'todas'"
+        (click)="cambiarFiltro('todas')">
+        Todas
+      </button>
+
+      <button
+        [class.activo]="filtro === 'pendientes'"
+        (click)="cambiarFiltro('pendientes')">
+        Pendientes
+      </button>
+
+      <button
+        [class.activo]="filtro === 'curso'"
+        (click)="cambiarFiltro('curso')">
+        En curso
+      </button>
+
+      <button
+        [class.activo]="filtro === 'finalizadas'"
+        (click)="cambiarFiltro('finalizadas')">
+        Finalizadas
+      </button>
+
+      <button
+        [class.activo]="filtro === 'otras'"
+        (click)="cambiarFiltro('otras')">
+        Otras
+      </button>
+    </div>
+
+    <section class="lista-solicitudes">
+      <h2>
+        @if (bandeja === 'recibidas') {
+          Solicitudes recibidas
+        } @else {
+          Solicitudes enviadas
+        }
+      </h2>
+
+      @for (solicitud of solicitudesFiltradas;
+        track solicitud.idSolicitud) {
+        <article class="tarjeta-solicitud">
+
+          <div class="cabecera-tarjeta">
+
+            <img
+              class="foto-solicitud"
+              [src]="solicitud.foto"
+              [alt]="solicitud.nombre">
+
+            <div class="datos-solicitud">
+              <h3>{{ solicitud.nombre }}</h3>
+              <p>{{ solicitud.tipo }}</p>
+            </div>
+
+            <span
+              class="estado-solicitud"
+              [class.en-curso]="solicitud.estado === 'curso'"
+              [class.finalizada]="solicitud.estado === 'finalizada'"
+              [class.rechazada]="solicitud.estado === 'rechazada' || solicitud.estado === 'cancelada'">
+              {{ textoEstado(solicitud.estado) }}
+            </span>
+          </div>
+
+          <p class="descripcion-solicitud">
+            {{ solicitud.descripcion }}
+          </p>
+
+          @if (
+            solicitud.bandeja === 'recibidas' &&
+            solicitud.estado === 'recibida'
+            ) {
+
+            <div class="acciones-solicitud">
+              <button
+                type="button"
+                class="rechazar-solicitud"
+                (click)="rechazarSolicitud(solicitud)"> Rechazar
+              </button>
+
+              <button
+                type="button"
+                class="aceptar-solicitud"
+                (click)="aceptarSolicitud(solicitud)"> Aceptar
+              </button>
+            </div>
+          }
+
+          <a
+            class="ver-conversacion"
+            [routerLink]="['/conversacion', solicitud.idUsuario]">
+            <ion-icon name="chatbubble-outline"></ion-icon> Ver conversación
+          </a>
+        </article>
+
+      } @empty {
+        <div class="sin-solicitudes">
+          <ion-icon name="clipboard-outline"></ion-icon>
+          <h3>No hay solicitudes</h3>
+
+          <p> No tienes solicitudes que coincidan  con este filtro. </p>
+        </div>
+      }
+    </section>
+  </main>
+</ion-content>

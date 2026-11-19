@@ -1,0 +1,107 @@
+<ion-content class="pagina-valorar">
+  <main class="contenido">
+
+    <a class="volver" [routerLink]="rutaVolver">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </a>
+
+    <header class="cabecera">
+      <h1>Valora tu experiencia</h1>
+      <p> Tu opinión ayuda a mejorar la comunidad de SwapCloset </p>
+    </header>
+
+    <section class="formulario">
+      <div class="estrellas">
+        @for (estrella of estrellas; track estrella) {
+
+          <button
+            type="button"
+            [class.activa]="estrellaActiva(estrella)"
+            (click)="puntuar(estrella)"
+            [attr.aria-label]="'Puntuar ' + (estrella * 2) + ' de 10'">
+            ★
+          </button>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="puntuacion">
+          Puntúa del 0 al 10 tu experiencia con este préstamo o intercambio
+        </label>
+
+        <input
+          id="puntuacion"
+          name="puntuacion"
+          type="number"
+          min="0"
+          max="10"
+          step="1"
+          [ngModel]="puntuacion"
+          (ngModelChange)="cambiarPuntuacion($event)"
+          placeholder="Puntuación">
+      </div>
+
+      <div class="campo">
+        <label for="recomendacion">
+          ¿Recomendarías a este usuario?
+        </label>
+
+        <select
+          id="recomendacion"
+          name="recomendacion"
+          [(ngModel)]="recomendaria">
+
+          <option value="" disabled>
+            Selecciona una opción
+          </option>
+
+          <option value="si">Sí, lo recomendaría</option>
+          <option value="no">No lo recomendaría</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="comentario">Cuéntanos más</label>
+        <textarea
+          id="comentario"
+          name="comentario"
+          rows="5"
+          [(ngModel)]="comentario"
+          placeholder="Escribe cómo ha sido tu experiencia...">
+        </textarea>
+      </div>
+
+      @if (error) {
+        <p class="mensaje-error">{{ error }}</p>
+      }
+
+      <button
+        type="button"
+        class="enviar"
+        (click)="enviarResena()">
+        Enviar reseña
+      </button>
+    </section>
+  </main>
+</ion-content>
+
+<nav class="menu">
+  <a class="opcion" routerLink="/principal">
+    <ion-icon name="search-outline"></ion-icon>
+    <span>Explorar</span>
+  </a>
+
+  <a class="opcion" routerLink="/chats">
+    <ion-icon name="chatbubble-outline"></ion-icon>
+    <span>Chats</span>
+  </a>
+
+  <button class="anadir" routerLink="/publicar-prenda">
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+  <a class="opcion" routerLink="/perfil">
+    <ion-icon name="person-outline"></ion-icon>
+    <span>Perfil</span>
+  </a>
+</nav>

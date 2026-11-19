@@ -1,0 +1,140 @@
+<ion-content class="detalle">
+  <div class="contenido">
+    <div class="foto">
+      <img
+        [src]="prenda.imagen"
+        [alt]="prenda.nombre">
+    </div>
+
+    <div class="informacion">
+      <div class="datos">
+        <div>
+          <h2>{{ prenda.nombre }}</h2>
+          <p>Talla · {{ prenda.talla }}</p>
+        </div>
+
+        <div class="estado">
+          <span>{{ prenda.estado }}</span>
+          <p>{{ prenda.ciudad }}</p>
+        </div>
+      </div>
+
+      <p class="descripcion">
+        {{ prenda.descripcion }}
+      </p>
+
+      <div class="propietario">
+        <a
+          class="enlace-propietario"
+          [routerLink]="['/usuario', prenda.idUsuario]"
+          [attr.aria-label]="'Ver perfil de ' + prenda.propietario">
+
+          <div class="perfil">
+            <img
+              [src]="prenda.fotoPerfil"
+              [alt]="prenda.propietario">
+          </div>
+
+          <div class="usuario">
+            <h3>{{ prenda.propietario }}</h3>
+            <p>{{ prenda.ubicacion }}</p>
+            <span class="ver-perfil">Ver perfil público ›</span>
+          </div>
+        </a>
+
+        <div class="valoracion">
+          <strong>★ {{ prenda.valoracion }}</strong>
+          <p>{{ prenda.resenas }} reseñas</p>
+        </div>
+      </div>
+
+      <div class="opciones">
+        <a class="volver" routerLink="/principal">
+          &#8592;
+        </a>
+        <div class="tipos">
+          <button
+            type="button"
+            [class.seleccionado]="tipoSeleccionado === 'intercambio'"
+            (click)="elegirTipo('intercambio')">
+            Intercambio
+          </button>
+
+          <button
+            type="button"
+            [class.seleccionado]="tipoSeleccionado === 'prestamo'"
+            (click)="elegirTipo('prestamo')">
+            Préstamo
+          </button>
+        </div>
+      </div>
+
+      @if (tipoSeleccionado === 'prestamo') {
+        <div class="fechas">
+          <label>Fecha inicio</label>
+          <input type="date">
+
+          <label>Fecha devolución</label>
+          <input type="date">
+        </div>
+      }
+
+      <button
+        type="button"
+        class="solicitar"
+        [routerLink]="[
+          '/solicitud',
+          tipoSeleccionado,
+          prenda.id
+        ]">
+
+        Solicitar {{ tipoSeleccionado === 'intercambio'
+        ? 'intercambio'
+        : 'préstamo' }}
+      </button>
+
+      <button
+        type="button"
+        class="mensaje"
+        [routerLink]="['/conversacion', prenda.idUsuario]">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        Enviar mensaje
+      </button>
+    </div>
+  </div>
+</ion-content>
+
+<nav class="menu">
+  <a
+    class="opcion seleccionada"
+    routerLink="/principal">
+
+    <ion-icon name="search-outline"></ion-icon>
+    <span>Explorar</span>
+  </a>
+
+  <a
+    class="opcion"
+    routerLink="/chats">
+    <ion-icon name="chatbubble-outline"></ion-icon>
+    <span>Chats</span>
+  </a>
+
+  <button
+    type="button"
+    class="anadir"
+    routerLink="/publicar-prenda"
+    aria-label="Publicar prenda">
+
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+  <a
+    class="opcion"
+    routerLink="/perfil">
+
+    <ion-icon name="person-outline"></ion-icon>
+    <span>Perfil</span>
+  </a>
+</nav>
+

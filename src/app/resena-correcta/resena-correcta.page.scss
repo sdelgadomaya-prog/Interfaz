@@ -1,0 +1,132 @@
+.pagina-correcta {
+  --background: #f5f1eb;
+}
+
+.contenido {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 75px 24px 115px;
+}
+
+.cabecera {
+  text-align: center;
+
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: normal;
+    color: #222;
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: #777;
+    font-size: 11px;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.confirmacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 100px;
+}
+
+.icono-correcto {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #079d13;
+  color: white;
+  display: grid;
+  place-items: center;
+  margin-bottom: 26px;
+
+  ion-icon {
+    font-size: 80px;
+    --ionicon-stroke-width: 4px;
+  }
+}
+
+.confirmacion h2 {
+  color: #222;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 0 0 10px;
+}
+
+.confirmacion p {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.continuar {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 310px;
+  height: 48px;
+  margin-top: 55px;
+  border-radius: 10px;
+  background: #c93809;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 3px 6px #00000020;
+}
+
+.menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  background: #f5f1eb;
+  padding: 10px 15px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  color: #333;
+
+  ion-icon {
+    font-size: 22px;
+  }
+
+  span {
+    font-size: 11px;
+    font-weight: bold;
+  }
+}
+
+.anadir {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ed5028;
+  color: white;
+  border: none;
+  display: grid;
+  place-items: center;
+
+  ion-icon {
+    font-size: 35px;
+  }
+}
+

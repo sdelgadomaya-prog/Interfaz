@@ -1,37 +1,762 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
 
-/* Core CSS required for Ionic components to work properly */
+/* ==========================================
+   SWAPCLOSET - ESTILOS GENERALES
+   MODO CLARO Y OSCURO
+   ========================================== */
+
+/* IONIC */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* UTILIDADES */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* TEMA OSCURO MANUAL */
+@import "@ionic/angular/css/palettes/dark.class.css";
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* ==========================================
+   1. VARIABLES DEL MODO CLARO
+   ========================================== */
+
+:root {
+  --swap-fondo: #f5f1eb;
+  --swap-tarjeta: #ffffff;
+  --swap-texto: #222222;
+  --swap-secundario: #777777;
+  --swap-borde: #e5ded8;
+
+  --swap-naranja: #ed5028;
+  --swap-marron: #86503d;
+
+  --swap-campo: #ffffff;
+  --swap-imagen: #e5e3e0;
+  --swap-suave: #fff0e9;
+
+  --swap-rosa: #ffc7b7;
+  --swap-texto-rosa: #ae240a;
+
+  --swap-texto-boton: #ffffff;
+
+  color-scheme: light;
+}
+
+
+/* ==========================================
+   2. VARIABLES DEL MODO OSCURO
+   ========================================== */
+
+:root.ion-palette-dark {
+  --swap-fondo: #292420;
+  --swap-tarjeta: #403630;
+  --swap-texto: #f7f0e9;
+  --swap-secundario: #c9b9ae;
+  --swap-borde: #65564d;
+
+  --swap-naranja: #ff7751;
+  --swap-marron: #a86850;
+
+  --swap-campo: #453b35;
+  --swap-imagen: #514842;
+  --swap-suave: #50392f;
+
+  --swap-rosa: #e8a58d;
+  --swap-texto-rosa: #2b1d17;
+
+  --swap-texto-boton: #ffffff;
+
+  --ion-background-color: #292420;
+  --ion-text-color: #f7f0e9;
+
+  --ion-toolbar-background: #292420;
+  --ion-toolbar-color: #f7f0e9;
+
+  --ion-item-background: #403630;
+  --ion-card-background: #403630;
+
+  --ion-color-primary: #ff7751;
+  --ion-color-primary-contrast: #291b15;
+
+  color-scheme: dark;
+}
+
+
+/* ==========================================
+   3. FONDOS DE TODAS LAS PAGINAS
+   ========================================== */
+
+:root.ion-palette-dark ion-content {
+  --background: var(--swap-fondo) !important;
+  --color: var(--swap-texto);
+}
+
+:root.ion-palette-dark ion-toolbar {
+  --background: var(--swap-fondo) !important;
+  --color: var(--swap-texto);
+}
+
+:root.ion-palette-dark ion-header {
+  color: var(--swap-texto);
+}
+
+
+/* ==========================================
+   4. TEXTOS GENERALES
+   ========================================== */
+
+/* Titulos */
+:root.ion-palette-dark ion-content h1,
+:root.ion-palette-dark ion-content h2,
+:root.ion-palette-dark ion-content h3,
+:root.ion-palette-dark ion-content h4,
+:root.ion-palette-dark ion-content h5 {
+  color: var(--swap-texto) !important;
+}
+
+/* Parrafos y etiquetas generales */
+:root.ion-palette-dark ion-content label {
+  color: var(--swap-texto) !important;
+}
+
+/* Textos explicativos */
+:root.ion-palette-dark .biografia,
+:root.ion-palette-dark .descripcion,
+:root.ion-palette-dark .detalle,
+:root.ion-palette-dark .fecha,
+:root.ion-palette-dark .ciudad,
+:root.ion-palette-dark .subtitulo {
+  color: var(--swap-secundario) !important;
+}
+
+/* Texto del titulo de Principal */
+:root.ion-palette-dark .titulo h1,
+:root.ion-palette-dark .titulo p {
+  color: var(--swap-texto) !important;
+}
+
+/* Ubicacion */
+:root.ion-palette-dark .ubicacion {
+  color: var(--swap-naranja) !important;
+}
+
+
+/* ==========================================
+   5. MENU INFERIOR
+   ========================================== */
+
+:root.ion-palette-dark .menu {
+  background: var(--swap-fondo) !important;
+  border-top: 1px solid var(--swap-borde);
+}
+
+:root.ion-palette-dark .menu .opcion,
+:root.ion-palette-dark .menu .opcion span,
+:root.ion-palette-dark .menu .opcion ion-icon {
+  color: var(--swap-texto) !important;
+}
+
+:root.ion-palette-dark .menu .seleccionada,
+:root.ion-palette-dark .menu .seleccionada span,
+:root.ion-palette-dark .menu .seleccionada ion-icon {
+  color: var(--swap-naranja) !important;
+}
+
+:root.ion-palette-dark .menu .anadir {
+  background: var(--swap-naranja) !important;
+  color: #291b15 !important;
+}
+
+:root.ion-palette-dark .menu .anadir ion-icon {
+  color: #291b15 !important;
+}
+
+
+/* ==========================================
+   6. TARJETAS
+   ========================================== */
+
+:root.ion-palette-dark .cuadro,
+:root.ion-palette-dark .estadisticas > div,
+:root.ion-palette-dark .tarjeta,
+:root.ion-palette-dark .chat,
+:root.ion-palette-dark .solicitud,
+:root.ion-palette-dark .resena,
+:root.ion-palette-dark .tarjeta-operacion,
+:root.ion-palette-dark .configuracion-tema,
+:root.ion-palette-dark .panel-notificaciones,
+:root.ion-palette-dark .aviso {
+  background: var(--swap-tarjeta) !important;
+  border-color: var(--swap-borde) !important;
+}
+
+/* Cabeceras de conversaciones */
+:root.ion-palette-dark .pagina-chat .cabecera {
+  background: var(--swap-tarjeta) !important;
+}
+
+/* Titulos de las tarjetas */
+:root.ion-palette-dark .cuadro strong,
+:root.ion-palette-dark .chat h3,
+:root.ion-palette-dark .datos-prenda h4,
+:root.ion-palette-dark .solicitud h4,
+:root.ion-palette-dark .resena strong,
+:root.ion-palette-dark .tarjeta-operacion h3,
+:root.ion-palette-dark .informacion-usuario h2,
+:root.ion-palette-dark .datos-usuario h2,
+:root.ion-palette-dark .titulo-seccion h3 {
+  color: var(--swap-texto) !important;
+}
+
+/* Descripciones de tarjetas */
+:root.ion-palette-dark .cuadro p,
+:root.ion-palette-dark .chat p,
+:root.ion-palette-dark .solicitud p,
+:root.ion-palette-dark .resena p,
+:root.ion-palette-dark .tarjeta-operacion p,
+:root.ion-palette-dark .datos-usuario p,
+:root.ion-palette-dark .informacion-usuario p {
+  color: var(--swap-secundario) !important;
+}
+
+/* Nombre de productos */
+:root.ion-palette-dark .tarjeta .nombre {
+  color: var(--swap-texto) !important;
+}
+
+/* Imagenes */
+:root.ion-palette-dark .imagen-prenda,
+:root.ion-palette-dark .tarjeta img {
+  background-color: var(--swap-imagen) !important;
+}
+
+
+/* ==========================================
+   7. BUSCADOR Y CAMPOS DE TEXTO
+   ========================================== */
+
+:root.ion-palette-dark .buscador,
+:root.ion-palette-dark .escribir {
+  background: var(--swap-campo) !important;
+  border-color: var(--swap-borde) !important;
+}
+
+:root.ion-palette-dark ion-content input,
+:root.ion-palette-dark ion-content textarea,
+:root.ion-palette-dark ion-content select {
+  color: var(--swap-texto) !important;
+  caret-color: var(--swap-naranja);
+}
+
+:root.ion-palette-dark .formulario input,
+:root.ion-palette-dark .formulario textarea,
+:root.ion-palette-dark .formulario select,
+:root.ion-palette-dark .campo input,
+:root.ion-palette-dark .campo textarea,
+:root.ion-palette-dark .campo select {
+  background: var(--swap-campo) !important;
+  color: var(--swap-texto) !important;
+  border-color: var(--swap-borde) !important;
+}
+
+:root.ion-palette-dark input::placeholder,
+:root.ion-palette-dark textarea::placeholder {
+  color: var(--swap-secundario) !important;
+  opacity: 1;
+}
+
+:root.ion-palette-dark .buscador ion-icon {
+  color: var(--swap-texto) !important;
+}
+
+/* Fechas */
+:root.ion-palette-dark input[type="date"] {
+  background: var(--swap-campo) !important;
+  color: var(--swap-texto) !important;
+  border-color: var(--swap-borde) !important;
+  color-scheme: dark;
+}
+
+
+/* ==========================================
+   8. BOTONES DE PRINCIPAL
+   ========================================== */
+
+:root.ion-palette-dark .filtros button {
+  background: var(--swap-tarjeta) !important;
+  color: var(--swap-texto) !important;
+  border: 1px solid var(--swap-borde);
+  box-shadow: none;
+}
+
+:root.ion-palette-dark .filtros button.activo {
+  background: var(--swap-marron) !important;
+  color: white !important;
+}
+
+:root.ion-palette-dark .ciudades button {
+  background: var(--swap-suave) !important;
+  color: var(--swap-texto) !important;
+}
+
+:root.ion-palette-dark .ciudades button.elegida {
+  background: var(--swap-marron) !important;
+  color: white !important;
+}
+
+:root.ion-palette-dark .seccion h3 {
+  background: var(--swap-naranja) !important;
+  color: #291b15 !important;
+}
+
+
+/* ==========================================
+   9. BOTONES MARRONES
+   ========================================== */
+
+:root.ion-palette-dark .editar,
+:root.ion-palette-dark .boton-foto,
+:root.ion-palette-dark .boton-secundario,
+:root.ion-palette-dark .boton-aceptar {
+  background: var(--swap-marron) !important;
+  color: white !important;
+}
+
+
+/* ==========================================
+   10. BOTONES ROSAS
+   IMPORTANTE: TEXTO OSCURO
+   ========================================== */
+
+:root.ion-palette-dark .guardar,
+:root.ion-palette-dark .boton-rosa {
+  background: var(--swap-rosa) !important;
+  color: var(--swap-texto-rosa) !important;
+}
+
+
+/* ==========================================
+   11. BOTONES NARANJAS
+   ========================================== */
+
+:root.ion-palette-dark .boton-valorar,
+:root.ion-palette-dark .enviar,
+:root.ion-palette-dark .continuar,
+:root.ion-palette-dark .escribir button {
+  background: var(--swap-naranja) !important;
+  color: #291b15 !important;
+}
+
+
+/* ==========================================
+   12. CHATS
+   ========================================== */
+
+:root.ion-palette-dark .burbuja {
+  background: var(--swap-tarjeta) !important;
+  color: var(--swap-texto) !important;
+}
+
+:root.ion-palette-dark .burbuja-mia {
+  background: #bc5939 !important;
+  color: white !important;
+}
+
+:root.ion-palette-dark .estado-pendiente {
+  background: #4d3b2d !important;
+  color: #f2c68c !important;
+}
+
+:root.ion-palette-dark .estado-rechazado h3 {
+  color: #ffaca1 !important;
+}
+
+:root.ion-palette-dark .confirmar {
+  background: var(--swap-campo) !important;
+}
+
+:root.ion-palette-dark .confirmar p {
+  color: var(--swap-texto) !important;
+}
+
+
+/* ==========================================
+   13. PERFIL
+   ========================================== */
+
+:root.ion-palette-dark .valoracion strong,
+:root.ion-palette-dark .resena-cabecera span,
+:root.ion-palette-dark .estadisticas strong {
+  color: var(--swap-naranja) !important;
+}
+
+:root.ion-palette-dark .estadisticas span,
+:root.ion-palette-dark .talla-prenda,
+:root.ion-palette-dark .titulo-seccion span {
+  color: var(--swap-secundario) !important;
+}
+
+:root.ion-palette-dark .tallas span {
+  background: var(--swap-suave) !important;
+  color: var(--swap-naranja) !important;
+}
+
+:root.ion-palette-dark .pestanas {
+  border-bottom-color: var(--swap-borde) !important;
+}
+
+:root.ion-palette-dark .pestanas button {
+  color: var(--swap-texto) !important;
+}
+
+:root.ion-palette-dark .pestanas button.activa {
+  border-bottom-color: var(--swap-naranja) !important;
+}
+
+
+/* ==========================================
+   14. NOTIFICACIONES
+   ========================================== */
+
+:root.ion-palette-dark .boton-campana,
+:root.ion-palette-dark .cabecera-notificaciones button {
+  background: var(--swap-tarjeta) !important;
+  color: var(--swap-naranja) !important;
+}
+
+:root.ion-palette-dark .texto-aviso strong {
+  color: var(--swap-texto) !important;
+}
+
+:root.ion-palette-dark .texto-aviso p,
+:root.ion-palette-dark .subtitulo-notificaciones {
+  color: var(--swap-secundario) !important;
+}
+
+:root.ion-palette-dark .icono-aviso {
+  background: var(--swap-suave) !important;
+  color: var(--swap-naranja) !important;
+}
+
+:root.ion-palette-dark .aviso-item {
+  border-top-color: var(--swap-borde) !important;
+}
+
+
+/* ==========================================
+   15. EDITAR PERFIL
+   ========================================== */
+
+:root.ion-palette-dark .editar-perfil h1,
+:root.ion-palette-dark .formulario label,
+:root.ion-palette-dark .texto-tema strong {
+  color: var(--swap-texto) !important;
+}
+
+:root.ion-palette-dark .opciones-foto p,
+:root.ion-palette-dark .texto-tema p {
+  color: var(--swap-secundario) !important;
+}
+
+
+/* ==========================================
+   16. DETALLE DE PRENDA
+   ========================================== */
+
+/* Textos principales */
+:root.ion-palette-dark app-detalle h1,
+:root.ion-palette-dark app-detalle h2,
+:root.ion-palette-dark app-detalle h3,
+:root.ion-palette-dark app-detalle h4,
+:root.ion-palette-dark app-detalle label {
+  color: var(--swap-texto) !important;
+}
+
+/* Tarjetas del propietario */
+:root.ion-palette-dark app-detalle .propietario,
+:root.ion-palette-dark app-detalle .tarjeta-usuario {
+  background: var(--swap-tarjeta) !important;
+  border-color: var(--swap-borde) !important;
+}
+
+:root.ion-palette-dark app-detalle .propietario strong,
+:root.ion-palette-dark app-detalle .tarjeta-usuario strong {
+  color: var(--swap-texto) !important;
+}
+
+/* Textos secundarios */
+:root.ion-palette-dark app-detalle .propietario p,
+:root.ion-palette-dark app-detalle .tarjeta-usuario p {
+  color: var(--swap-secundario) !important;
+}
+
+/* Botones de seleccion, evitando blancos sin texto */
+:root.ion-palette-dark app-detalle button:not(.volver):not(.anadir) {
+  background: var(--swap-tarjeta);
+  color: var(--swap-texto);
+  border-color: var(--swap-borde);
+}
+
+:root.ion-palette-dark app-detalle button.activo,
+:root.ion-palette-dark app-detalle button.seleccionado,
+:root.ion-palette-dark app-detalle button[class*="activo"] {
+  background: var(--swap-marron) !important;
+  color: #ffffff !important;
+}
+
+/* Acciones principales */
+:root.ion-palette-dark app-detalle .solicitar,
+:root.ion-palette-dark app-detalle .boton-solicitar {
+  background: var(--swap-naranja) !important;
+  color: #291b15 !important;
+}
+
+/* Evitar fechas blancas */
+:root.ion-palette-dark app-detalle input[type="date"] {
+  background: var(--swap-campo) !important;
+  color: var(--swap-texto) !important;
+  color-scheme: dark;
+}
+
+
+/* ==========================================
+   17. PUBLICAR PRENDA
+   ========================================== */
+
+/* Titulos */
+:root.ion-palette-dark app-publicar-prenda h1,
+:root.ion-palette-dark app-publicar-prenda h2,
+:root.ion-palette-dark app-publicar-prenda h3,
+:root.ion-palette-dark app-publicar-prenda label {
+  color: var(--swap-texto) !important;
+}
+
+/* Iconos normales */
+:root.ion-palette-dark app-publicar-prenda ion-icon {
+  color: var(--swap-texto);
+}
+
+/* Flecha de volver */
+:root.ion-palette-dark app-publicar-prenda .volver ion-icon {
+  color: #ffffff !important;
+}
+
+/* Botones de publicar, modificar y borrar */
+:root.ion-palette-dark app-publicar-prenda button:not(.volver):not(.anadir) {
+  background: var(--swap-rosa) !important;
+  color: var(--swap-texto-rosa) !important;
+  border-color: transparent;
+}
+
+/* Texto dentro de botones */
+:root.ion-palette-dark app-publicar-prenda button:not(.volver):not(.anadir) span {
+  color: var(--swap-texto-rosa) !important;
+}
+
+/* Iconos dentro de esos botones */
+:root.ion-palette-dark app-publicar-prenda button:not(.volver):not(.anadir) ion-icon {
+  color: var(--swap-texto-rosa) !important;
+}
+
+/* Campos del formulario */
+:root.ion-palette-dark app-publicar-prenda input,
+:root.ion-palette-dark app-publicar-prenda textarea,
+:root.ion-palette-dark app-publicar-prenda select {
+  background: var(--swap-campo) !important;
+  color: var(--swap-texto) !important;
+  border-color: var(--swap-borde) !important;
+}
+
+/* Zonas de imagenes */
+:root.ion-palette-dark app-publicar-prenda .zona-foto,
+:root.ion-palette-dark app-publicar-prenda .contenido-foto {
+  border-color: var(--swap-borde) !important;
+}
+
+
+/* ==========================================
+   18. RESEÑAS Y CONFIRMACIONES
+   ========================================== */
+
+:root.ion-palette-dark .confirmacion h2 {
+  color: var(--swap-texto) !important;
+}
+
+:root.ion-palette-dark .confirmacion p {
+  color: var(--swap-secundario) !important;
+}
+
+:root.ion-palette-dark .resena-enviada {
+  color: #91dbad !important;
+}
+
+
+/* ==========================================
+   19. VENTANAS EMERGENTES
+   ========================================== */
+
+:root.ion-palette-dark .fondo-aviso {
+  background: #00000095;
+}
+
+:root.ion-palette-dark .aviso h3,
+:root.ion-palette-dark .aviso strong {
+  color: var(--swap-texto) !important;
+}
+
+:root.ion-palette-dark .aviso p {
+  color: var(--swap-secundario) !important;
+}
+
+
+/* ==========================================
+   PUBLICAR PRENDA - MODIFICAR Y BORRAR
+   MODO OSCURO
+   ========================================== */
+
+/* Textos generales de estas pantallas */
+:root.ion-palette-dark app-publicar-prenda {
+  color: var(--swap-texto);
+}
+
+/* Pregunta: elige la prenda que quieres modificar/borrar */
+:root.ion-palette-dark app-publicar-prenda p,
+:root.ion-palette-dark app-publicar-prenda h2,
+:root.ion-palette-dark app-publicar-prenda h3,
+:root.ion-palette-dark app-publicar-prenda h4 {
+  color: var(--swap-texto) !important;
+}
+
+/* Tarjetas de las prendas */
+:root.ion-palette-dark app-publicar-prenda .tarjeta,
+:root.ion-palette-dark app-publicar-prenda .tarjeta-prenda {
+  background: var(--swap-tarjeta) !important;
+  border-color: var(--swap-borde) !important;
+}
+
+/* Nombres y tallas */
+:root.ion-palette-dark app-publicar-prenda .tarjeta p,
+:root.ion-palette-dark app-publicar-prenda .tarjeta strong,
+:root.ion-palette-dark app-publicar-prenda .tarjeta span,
+:root.ion-palette-dark app-publicar-prenda .tarjeta-prenda p,
+:root.ion-palette-dark app-publicar-prenda .tarjeta-prenda strong,
+:root.ion-palette-dark app-publicar-prenda .tarjeta-prenda span {
+  color: var(--swap-texto) !important;
+}
+
+/* Textos pequeños de las tallas */
+:root.ion-palette-dark app-publicar-prenda .talla,
+:root.ion-palette-dark app-publicar-prenda .detalle-prenda {
+  color: var(--swap-secundario) !important;
+}
+
+/* Fondo de las fotografías */
+:root.ion-palette-dark app-publicar-prenda .imagen-prenda {
+  background: var(--swap-imagen) !important;
+}
+
+
+/* ==========================================
+   SWAPCLOSET - BOTON + DEL MENU INFERIOR
+   MISMO DISEÑO EN TODAS LAS PANTALLAS
+   ========================================== */
+
+/* BOTON CUADRADO CON ESQUINAS REDONDEADAS */
+
+.menu .anadir {
+  width: 68px !important;
+  height: 68px !important;
+
+  min-width: 68px !important;
+  min-height: 68px !important;
+
+  background: #ed5028 !important;
+  color: #ffffff !important;
+
+  border: none !important;
+  border-radius: 18px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 0 !important;
+  cursor: pointer;
+
+  box-shadow: 0 4px 10px #00000018 !important;
+}
+
+/* ICONO + */
+
+.menu .anadir ion-icon {
+  font-size: 37px !important;
+  color: #ffffff !important;
+}
+
+/* EFECTO AL PULSAR */
+
+.menu .anadir:active {
+  transform: scale(0.95);
+}
+
+/* MODO OSCURO */
+
+:root.ion-palette-dark .menu .anadir {
+  background: #ff7751 !important;
+  color: #291b15 !important;
+}
+
+:root.ion-palette-dark .menu .anadir ion-icon {
+  color: #291b15 !important;
+}
+
+/* ==========================================
+   SWAPCLOSET - FLECHAS DE VOLVER
+   COLOR MARRON EN TODAS LAS PANTALLAS
+   ========================================== */
+
+/* Botones de volver */
+
+a.volver,
+button.volver,
+a.volver-publico,
+a.volver-favoritos,
+a.volver-solicitudes,
+a.volver-perfil,
+button.volver-perfil {
+  background: #86503d !important;
+  color: #ffffff !important;
+  border-radius: 50%;
+}
+
+/* Flechas e iconos interiores */
+
+a.volver ion-icon,
+button.volver ion-icon,
+a.volver-publico ion-icon,
+a.volver-favoritos ion-icon,
+a.volver-solicitudes ion-icon,
+a.volver-perfil ion-icon,
+button.volver-perfil ion-icon {
+  color: #ffffff !important;
+}
+
+/* Modo oscuro */
+
+:root.ion-palette-dark a.volver,
+:root.ion-palette-dark button.volver,
+:root.ion-palette-dark a.volver-publico,
+:root.ion-palette-dark a.volver-favoritos,
+:root.ion-palette-dark a.volver-solicitudes,
+:root.ion-palette-dark a.volver-perfil,
+:root.ion-palette-dark button.volver-perfil {
+  background: #ad6b53 !important;
+  color: #ffffff !important;
+}
+

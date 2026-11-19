@@ -1,0 +1,264 @@
+.pagina-usuario-publico {
+  --background: var(--swap-fondo);
+  --color: var(--swap-texto);
+}
+
+.contenido-usuario-publico {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 28px 20px 45px;
+}
+
+.cabecera-publica {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.cabecera-publica h1 {
+  color: var(--swap-texto);
+  font-size: 19px;
+  font-weight: bold;
+  text-align: center;
+  margin: 0;
+}
+
+.volver-publico {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--swap-marron);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.volver-publico ion-icon {
+  font-size: 23px;
+}
+
+.logo-publico {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.perfil-publico {
+  background: var(--swap-tarjeta);
+  border: 1px solid var(--swap-borde);
+  border-radius: 20px;
+  padding: 21px 16px;
+}
+
+.datos-principales-publicos {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 22px;
+}
+
+.foto-usuario-publico {
+  width: 85px;
+  height: 85px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--swap-borde);
+}
+
+.datos-usuario-publico {
+  min-width: 0;
+}
+
+.datos-usuario-publico h2 {
+  color: var(--swap-texto);
+  font-size: 21px;
+  margin: 0 0 9px;
+}
+
+.ciudad-publica,
+.valoracion-publica {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0;
+  font-size: 12px;
+}
+
+.ciudad-publica {
+  color: var(--swap-secundario);
+}
+
+.ciudad-publica ion-icon {
+  color: var(--swap-marron);
+  font-size: 15px;
+}
+
+.valoracion-publica {
+  color: var(--swap-texto);
+  font-weight: 600;
+}
+
+.valoracion-publica ion-icon {
+  color: var(--swap-naranja);
+  font-size: 15px;
+}
+
+.apartado-publico {
+  padding: 17px 0;
+  border-top: 1px solid var(--swap-borde);
+}
+
+.apartado-publico h3 {
+  color: var(--swap-texto);
+  font-size: 15px;
+  font-weight: bold;
+  margin: 0 0 12px;
+}
+
+.apartado-publico p {
+  color: var(--swap-secundario);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.etiquetas-publicas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.etiqueta-publica {
+  background: var(--swap-suave);
+  color: var(--swap-naranja);
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.seccion-prendas-publicas {
+  margin-top: 27px;
+}
+
+.seccion-prendas-publicas h2 {
+  color: var(--swap-texto);
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+
+.contador-prendas-publicas {
+  color: var(--swap-secundario);
+  font-size: 12px;
+  margin: 0 0 18px;
+}
+
+.lista-prendas-publicas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.tarjeta-prenda-publica {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--swap-tarjeta);
+  border: 1px solid var(--swap-borde);
+  border-radius: 17px;
+  text-decoration: none;
+}
+
+.tarjeta-prenda-publica img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--swap-imagen);
+}
+
+.informacion-prenda-publica {
+  padding: 12px 10px;
+}
+
+.informacion-prenda-publica strong {
+  display: block;
+  color: var(--swap-texto);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.informacion-prenda-publica p {
+  color: var(--swap-secundario);
+  font-size: 12px;
+  margin: 7px 0 0;
+}
+
+.sin-prendas-publicas {
+  grid-column: 1 / -1;
+  background: var(--swap-tarjeta);
+  border: 1px solid var(--swap-borde);
+  border-radius: 15px;
+  padding: 22px;
+  color: var(--swap-secundario);
+  font-size: 13px;
+  text-align: center;
+}
+
+.usuario-no-encontrado {
+  text-align: center;
+  background: var(--swap-tarjeta);
+  border: 1px solid var(--swap-borde);
+  border-radius: 20px;
+  padding: 35px 20px;
+}
+
+.usuario-no-encontrado ion-icon {
+  color: var(--swap-naranja);
+  font-size: 45px;
+}
+
+.usuario-no-encontrado h2 {
+  color: var(--swap-texto);
+  font-size: 20px;
+}
+
+.usuario-no-encontrado p {
+  color: var(--swap-secundario);
+  font-size: 13px;
+}
+
+.usuario-no-encontrado a {
+  display: inline-block;
+  margin-top: 15px;
+  border-radius: 25px;
+  padding: 12px 20px;
+  background: var(--swap-rosa);
+  color: var(--swap-texto-rosa);
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media (max-width: 350px) {
+
+  .contenido-usuario-publico {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .foto-usuario-publico {
+    width: 65px;
+    height: 65px;
+  }
+
+  .datos-usuario-publico h2 {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,327 @@
+.detalle {
+  --background: #f5f1eb;
+}
+
+.contenido {
+  padding-bottom: 100px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.foto img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  display: block;
+  border-radius: 0 0 12px 12px;
+}
+
+.informacion {
+  padding: 20px 25px;
+}
+
+.datos {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: black;
+}
+
+.datos h2 {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0 0 7px;
+}
+
+.datos p {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+}
+
+.estado {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.estado span {
+  font-size: 12px;
+}
+
+.descripcion {
+  color: black;
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 30px 0;
+}
+
+.propietario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 12px;
+  border-radius: 15px;
+}
+
+.perfil {
+  background: #e8ded5;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+}
+
+.perfil ion-icon {
+  font-size: 25px;
+  color: #86503d;
+}
+
+.usuario {
+  flex: 1;
+}
+
+.usuario h3 {
+  color: #222;
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.usuario p {
+  color: #999;
+  font-size: 11px;
+  margin: 0;
+}
+
+.valoracion {
+  text-align: right;
+}
+
+.valoracion strong {
+  color: #ed5028;
+  font-size: 13px;
+}
+
+.valoracion p {
+  color: #999;
+  font-size: 10px;
+  margin: 7px 0 0;
+}
+
+.opciones {
+  display: flex;
+  align-items: center;
+  margin: 25px 0 18px;
+  gap: 15px;
+}
+
+.volver {
+  background: #d60016;
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.tipos {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex: 1;
+}
+
+.tipos button {
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  padding: 8px 15px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.tipos button.seleccionado {
+  background: #86503d;
+  color: white;
+}
+
+.solicitar {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 13px;
+  background: #ed5028;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 3px 4px #00000020;
+  margin-bottom: 15px;
+}
+
+.mensaje {
+  width: 100%;
+  height: 50px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 13px;
+  box-shadow: 0 3px 4px #00000020;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.mensaje ion-icon {
+  font-size: 20px;
+}
+
+.solicitar:disabled,
+.mensaje:disabled,
+.anadir:disabled {
+  opacity: 1;
+}
+
+.menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #f5f1eb;
+  padding: 10px 15px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 10;
+}
+
+.opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #333;
+}
+
+.opcion ion-icon {
+  font-size: 22px;
+}
+
+.opcion span {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.seleccionada ion-icon {
+  color: #ed5028;
+}
+
+.anadir {
+  width: 60px;
+  height: 60px;
+  background: #ed5028;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.anadir ion-icon {
+  font-size: 35px;
+}
+
+.fechas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 30px 0;
+  padding-left: 25px;
+}
+
+.fechas label {
+  color: black;
+  font-size: 14px;
+}
+
+.fechas input {
+  width: 210px;
+  height: 50px;
+  background: white;
+  color: #755745;
+  border: 1px solid #755745;
+  border-radius: 15px;
+  padding: 0 15px;
+  font-size: 13px;
+  box-shadow: 0 3px 4px #00000020;
+  margin-bottom: 15px;
+}
+
+.enlace-propietario .perfil {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.enlace-propietario .perfil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.enlace-propietario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.enlace-propietario .ver-perfil {
+  color: var(--swap-naranja);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.enlace-propietario .perfil {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.enlace-propietario .perfil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.enlace-propietario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.enlace-propietario .ver-perfil {
+  color: var(--swap-naranja);
+  font-size: 11px;
+  font-weight: 600;
+}
+

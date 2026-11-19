@@ -1,0 +1,154 @@
+<ion-content class="publicar">
+  <div class="contenido">
+    <div class="cabecera">
+
+      <button class="volver" (click)="volver()">
+        &#8592;
+      </button>
+
+      <div class="titulo">
+        <h2>PUBLICAR</h2>
+        <h3>Prenda</h3>
+      </div>
+      <ion-icon name="camera-outline"></ion-icon>
+    </div>
+
+    @if (paso === 'hacer') {
+      <h4>¿Qué quieres hacer?</h4>
+
+      <div class="acciones">
+        <button (click)="elegirAccion('publicar')">
+          Publicar
+        </button>
+
+        <button (click)="elegirAccion('modificar')">
+          Modificar
+        </button>
+
+        <button (click)="elegirAccion('borrar')">
+          Borrar
+        </button>
+      </div>
+    }
+
+    @if (paso === 'lista') {
+      <p class="instruccion">
+        Elige la prenda que quieres {{ accion }}...
+      </p>
+
+      <div class="prendas">
+        @for (prenda of prendas; track prenda.id) {
+          <div class="tarjeta"
+               [class.elegida]="prendaElegida === prenda.id"
+               (click)="elegirPrenda(prenda.id)">
+
+            <img [src]="prenda.imagen"
+                 [alt]="prenda.nombre">
+
+            <p>{{ prenda.nombre }}</p>
+            <strong>TALLA {{ prenda.talla }}</strong>
+          </div>
+        }
+      </div>
+
+      <button class="continuar"
+              (click)="continuarLista()"
+              [disabled]="prendaElegida === 0">
+        Continuar
+      </button>
+    }
+
+    @if (paso === 'foto') {
+      <h4>Elige foto:</h4>
+      <label class="zona-foto">
+        <input type="file"
+               accept="image/*"
+               (change)="seleccionarFoto($event)">
+        @if (foto) {
+          <img [src]="foto" alt="Foto de la prenda">
+        } @else {
+          <ion-icon name="cloud-upload-outline"></ion-icon>
+          <span>Sube desde galería</span>
+        }
+      </label>
+      <button class="continuar"
+              (click)="paso = 'datos'">
+        Continuar
+      </button>
+    }
+
+    @if (paso === 'datos') {
+      <div class="formulario">
+        <label>Nombre:</label>
+        <input type="text" [(ngModel)]="nombre">
+        <label>Talla:</label>
+        <input type="text" [(ngModel)]="talla">
+        <label>Categoría:</label>
+        <select [(ngModel)]="categoria">
+          <option value="">Selecciona categoría</option>
+          <option>Casual</option>
+          <option>Formal</option>
+          <option>Vintage</option>
+          <option>Sport</option>
+          <option>Accesorios</option>
+        </select>
+        <label>Estado:</label>
+        <select [(ngModel)]="estado">
+          <option value="">Selecciona estado</option>
+          <option>Nuevo</option>
+          <option>Excelente</option>
+          <option>Bueno</option>
+          <option>Usado</option>
+        </select>
+        <label>Intercambio o Préstamo:</label>
+        <select [(ngModel)]="tipo">
+          <option value="">Selecciona una opción</option>
+          <option>Intercambio</option>
+          <option>Préstamo</option>
+          <option>Ambos</option>
+        </select>
+        <label>Descripción:</label>
+        <textarea [(ngModel)]="descripcion"></textarea>
+
+        <button class="continuar"
+                (click)="confirmar()">
+          Continuar
+        </button>
+      </div>
+    }
+
+    @if (paso === 'correcto') {
+      <div class="confirmacion">
+        <div class="correcto">
+          &#10003;
+        </div>
+        <p>{{ resultado }}</p>
+        <button class="continuar"
+                routerLink="/principal">
+          Continuar
+        </button>
+      </div>
+    }
+  </div>
+</ion-content>
+
+<div class="menu">
+  <a routerLink="/principal" class="opcion">
+    <ion-icon name="search-outline"></ion-icon>
+    <span>Explorar</span>
+  </a>
+
+  <a routerLink="/chats" class="opcion">
+    <ion-icon name="chatbubble-outline"></ion-icon>
+    <span>Chats</span>
+  </a>
+
+  <button class="anadir" (click)="paso = 'hacer'">
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+  <a class="opcion" routerLink="/perfil">
+    <ion-icon name="person-outline"></ion-icon>
+    <span>Perfil</span>
+  </a>
+</div>

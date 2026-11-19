@@ -1,20 +1,47 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="inicio">
+  <div class="contenido">
+    <div class="logo">
+      <img src="assets/icon/logo.png" alt="SwapCloset">
+    </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <form class="formulario" (ngSubmit)="iniciarSesion()">
+      <label for="correo">Correo electrónico</label>
+      <input
+        id="correo"
+        name="correo"
+        type="text"
+        placeholder="Introduce tu correo"
+        [(ngModel)]="correo"
+        required
+      >
+      <label for="contrasena">Contraseña</label>
+      <input
+        id="contrasena"
+        name="contrasena"
+        type="password"
+        placeholder="Introduce tu contraseña"
+        [(ngModel)]="contrasena"
+        required
+      >
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+      <div class="enlaces">
+        <a routerLink="/registro">
+          Registrarse
+        </a>
+        <a routerLink="/recuperar">
+          ¿Has olvidado la contraseña?
+        </a>
+      </div>
+
+      @if (error) {
+        <p class="mensaje-error">
+          {{ error }}
+        </p>
+      }
+
+      <button class="boton" type="submit">
+        Iniciar Sesión
+      </button>
+    </form>
   </div>
 </ion-content>

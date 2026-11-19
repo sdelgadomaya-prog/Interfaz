@@ -1,0 +1,201 @@
+<ion-content class="outfit">
+  <main class="contenido">
+
+    <section class="cabecera">
+      <a class="volver" routerLink="/principal">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </a>
+
+      <div class="textos-cabecera">
+        <h1>Crea tu outfit</h1>
+        <p>Combina prendas a tu estilo</p>
+      </div>
+    </section>
+
+    <!-- PREVISUALIZACION -->
+    <section class="preview">
+      <h2>Previsualización</h2>
+
+      <div class="preview-grid">
+        <div class="preview-card">
+          <div class="preview-titulo">
+            <ion-icon name="shirt-outline"></ion-icon>
+            <span>Superior</span>
+          </div>
+
+          @if (superiorSeleccionada) {
+            <img
+              [src]="superiorSeleccionada.imagen"
+              [alt]="superiorSeleccionada.nombre">
+            <h3>{{ superiorSeleccionada.nombre }}</h3>
+            <p>Talla {{ superiorSeleccionada.talla }}</p>
+            <button
+              type="button"
+              class="quitar"
+              (click)="quitarSeleccion('superior')">
+              Quitar
+            </button>
+          } @else {
+            <div class="vacio">
+              <span>Elige una prenda superior</span>
+            </div>
+          }
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-titulo">
+            <ion-icon name="bag-handle-outline"></ion-icon>
+            <span>Inferior</span>
+          </div>
+
+          @if (inferiorSeleccionada) {
+            <img
+              [src]="inferiorSeleccionada.imagen"
+              [alt]="inferiorSeleccionada.nombre">
+            <h3>{{ inferiorSeleccionada.nombre }}</h3>
+            <p>Talla {{ inferiorSeleccionada.talla }}</p>
+            <button
+              type="button"
+              class="quitar"
+              (click)="quitarSeleccion('inferior')">
+              Quitar
+            </button>
+          } @else {
+            <div class="vacio">
+              <span>Elige una prenda inferior</span>
+            </div>
+          }
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-titulo">
+            <ion-icon name="prism-outline"></ion-icon>
+            <span>Complemento</span>
+          </div>
+
+          @if (complementoSeleccionado) {
+            <img
+              [src]="complementoSeleccionado.imagen"
+              [alt]="complementoSeleccionado.nombre">
+            <h3>{{ complementoSeleccionado.nombre }}</h3>
+            <p>{{ complementoSeleccionado.talla }}</p>
+            <button
+              type="button"
+              class="quitar"
+              (click)="quitarSeleccion('complemento')">
+              Quitar
+            </button>
+          } @else {
+            <div class="vacio">
+              <span>Elige un complemento</span>
+            </div>
+          }
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="guardar"
+        (click)="guardarOutfit()">
+        <ion-icon name="heart-outline"></ion-icon>
+        Guardar outfit
+      </button>
+    </section>
+
+    <section class="bloque">
+      <h2>Prendas superiores</h2>
+
+      <div class="prendas">
+        @for (prenda of prendasSuperiores; track prenda.id) {
+          <article
+            class="tarjeta"
+            [class.seleccionada]="estaSeleccionada(prenda)"
+            (click)="seleccionarPrenda(prenda)">
+            <img [src]="prenda.imagen" [alt]="prenda.nombre">
+            <div class="datos">
+              <h3>{{ prenda.nombre }}</h3>
+              <p>Talla {{ prenda.talla }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Prendas inferiores</h2>
+
+      <div class="prendas">
+        @for (prenda of prendasInferiores; track prenda.id) {
+          <article
+            class="tarjeta"
+            [class.seleccionada]="estaSeleccionada(prenda)"
+            (click)="seleccionarPrenda(prenda)">
+            <img [src]="prenda.imagen" [alt]="prenda.nombre">
+            <div class="datos">
+              <h3>{{ prenda.nombre }}</h3>
+              <p>Talla {{ prenda.talla }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Complementos</h2>
+
+      <div class="prendas">
+        @for (prenda of prendasComplemento; track prenda.id) {
+          <article
+            class="tarjeta"
+            [class.seleccionada]="estaSeleccionada(prenda)"
+            (click)="seleccionarPrenda(prenda)">
+            <img [src]="prenda.imagen" [alt]="prenda.nombre">
+            <div class="datos">
+              <h3>{{ prenda.nombre }}</h3>
+              <p>{{ prenda.talla }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Outfits guardados</h2>
+
+      @if (outfitsGuardados.length > 0) {
+        <div class="outfits-guardados">
+
+          @for (outfit of outfitsGuardados; track outfit.id) {
+            <article class="outfit-guardado">
+
+              <div class="mini-prendas">
+                @if (outfit.superior) {
+                  <img [src]="outfit.superior.imagen" [alt]="outfit.superior.nombre">
+                }
+
+                @if (outfit.inferior) {
+                  <img [src]="outfit.inferior.imagen" [alt]="outfit.inferior.nombre">
+                }
+
+                @if (outfit.complemento) {
+                  <img [src]="outfit.complemento.imagen" [alt]="outfit.complemento.nombre">
+                }
+              </div>
+
+              <button
+                type="button"
+                class="eliminar"
+                (click)="eliminarOutfit(outfit.id)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </article>
+          }
+
+        </div>
+      } @else {
+        <p class="sin-outfits">Todavía no has guardado ningún outfit.</p>
+      }
+    </section>
+  </main>
+</ion-content>

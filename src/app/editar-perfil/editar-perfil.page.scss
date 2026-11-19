@@ -1,0 +1,162 @@
+.editar-perfil {
+  --background: #f5f1eb;
+}
+
+.contenido {
+  padding: 25px 28px 50px;
+  max-width: 500px;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+.volver {
+  background: #d60016;
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  text-decoration: none;
+}
+
+h1 {
+  color: black;
+  font-size: 30px;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  margin: 25px 0 28px;
+}
+
+.editar-foto {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.foto-actual {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 3px solid white;
+  box-shadow: 0 2px 7px #00000020;
+}
+
+.opciones-foto {
+  flex: 1;
+  min-width: 0;
+}
+
+.boton-foto {
+  display: inline-block;
+  background: #86503d;
+  color: white;
+  border-radius: 22px;
+  padding: 11px 15px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.opciones-foto p {
+  color: #888;
+  font-size: 11px;
+  margin: 9px 0 0;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+}
+
+.formulario label {
+  color: black;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+  width: 100%;
+  box-sizing: border-box;
+  background: white;
+  color: black;
+  border: 1px solid #555;
+  border-radius: 25px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  margin-bottom: 22px;
+}
+
+.formulario input,
+.formulario select {
+  height: 43px;
+}
+
+.formulario textarea {
+  min-height: 75px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+  border-color: #ed5028;
+}
+
+.formulario input::placeholder,
+.formulario textarea::placeholder {
+  color: #777;
+}
+
+.error-foto {
+  color: #b42318;
+  font-size: 12px;
+  margin: -5px 0 15px;
+}
+
+.guardar {
+  width: 100%;
+  height: 42px;
+  background: #ffc7b7;
+  color: #ae240a;
+  border: none;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+@media (max-width: 360px) {
+
+  .contenido {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .editar-foto {
+    gap: 12px;
+  }
+
+  .foto-actual {
+    width: 70px;
+    height: 70px;
+  }
+
+  .boton-foto {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+}
+

@@ -1,0 +1,60 @@
+<ion-content class="chats">
+  <div class="contenido">
+    <div class="cabecera">
+      <h1>Chats</h1>
+      <p>Tus conversaciones de SwapCloset</p>
+    </div>
+
+    <div class="lista">
+      @for (usuario of usuarios; track usuario.id) {
+        <a
+          class="chat"
+          [routerLink]="['/conversacion', usuario.id]">
+        <img
+            [src]="usuario.foto"
+            [alt]="usuario.nombre">
+
+          <div class="informacion">
+            <h3>{{ usuario.nombre }}</h3>
+            <p class="ciudad">
+              {{ usuario.ciudad }}
+            </p>
+            <p class="ultimo">
+              {{ usuario.ultimo }}
+            </p>
+          </div>
+          <ion-icon name="chevron-forward-outline">
+          </ion-icon>
+        </a>
+      }
+    </div>
+  </div>
+</ion-content>
+
+<!-- Menu inferior -->
+<nav class="menu">
+
+  <a class="opcion" routerLink="/principal">
+    <ion-icon name="search-outline"></ion-icon>
+    <span>Explorar</span>
+  </a>
+
+  <a class="opcion seleccionada" routerLink="/chats">
+    <ion-icon name="chatbubble-outline"></ion-icon>
+    <span>Chats</span>
+  </a>
+
+  <button
+    type="button"
+    class="anadir"
+    routerLink="/publicar-prenda"
+    aria-label="Añadir prenda">
+
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+  <a class="opcion" routerLink="/perfil">
+    <ion-icon name="person-outline"></ion-icon>
+    <span>Perfil</span>
+  </a>
+</nav>

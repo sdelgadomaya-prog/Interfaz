@@ -1,0 +1,26 @@
+<ion-content class="respuesta">
+  <div class="contenido">
+    <a class="volver" [routerLink]="['/conversacion', id]">
+      &#8592;
+    </a>
+
+    <h2>
+      Ha solicitado un
+      {{ tipo === 'prestamo' ? 'préstamo' : 'intercambio' }}...
+    </h2>
+
+    <div class="opciones">
+      <div>
+        <button class="denegar" (click)="responder('denegada')">
+          &times;
+        </button>
+        <p>DENEGAR</p>
+      </div>
+
+      <div>
+        <button class="aceptar" (click)="responder('aceptada')"> &#10003;</button>
+        <p>ACEPTAR</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

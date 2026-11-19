@@ -1,0 +1,21 @@
+
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { describe, beforeEach, it, expect } from 'vitest';
+import { ConversacionPage } from './conversacion.page';
+
+describe('ConversacionPage', () => {
+
+  let component: ConversacionPage;
+  let fixture: ComponentFixture<ConversacionPage>;
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(ConversacionPage);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+});

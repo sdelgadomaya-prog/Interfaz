@@ -1,0 +1,108 @@
+.registro {
+  --background: #f5f1eb;
+}
+
+.contenido {
+  min-height: 100%;
+  padding: 25px 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  margin-bottom: 45px;
+}
+
+.logo img {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  display: block;
+}
+
+.formulario {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.formulario label {
+  font-size: 12px;
+  font-weight: bold;
+  color: black;
+  margin-bottom: 10px;
+}
+
+.formulario > input {
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+  background: white;
+  border: 1px solid #333;
+  border-radius: 25px;
+  padding: 0 12px;
+  margin-bottom: 15px;
+  font-size: 12px;
+  color: black;
+  outline: none;
+}
+
+.formulario > input::placeholder {
+  color: black;
+  opacity: 1;
+}
+
+/* CONDICIONES */
+.condiciones {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.condiciones input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.condiciones p {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.25;
+  color: black;
+}
+
+.condiciones {
+  cursor: pointer;
+}
+
+.boton {
+  width: 100%;
+  height: 31px;
+  min-height: 31px;
+  background: #ffc7b7;
+  border: none;
+  border-radius: 25px;
+  color: #ae240a;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: auto;
+  cursor: pointer;
+}
+
+@media (max-height: 700px) {
+  .logo {
+    margin-bottom: 25px;
+  }
+
+  .formulario > input {
+    margin-bottom: 12px;
+  }
+
+  .boton {
+    margin-top: 35px;
+  }
+}

@@ -1,0 +1,274 @@
+.outfit {
+  --background: #f5f1eb;
+}
+
+.contenido {
+  max-width: 600px;
+  margin: auto;
+  padding: 24px 18px 40px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.volver {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #d60016;
+  color: white;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.volver ion-icon {
+  font-size: 22px;
+}
+
+.textos-cabecera h1 {
+  margin: 0;
+  font-size: 26px;
+  color: #222;
+  font-weight: 700;
+}
+
+.textos-cabecera p {
+  margin: 5px 0 0;
+  color: #8b8b8b;
+  font-size: 13px;
+}
+
+.preview,
+.bloque {
+  margin-bottom: 28px;
+}
+
+.preview h2,
+.bloque h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  color: #222;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.preview-card {
+  background: white;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 3px 8px #00000010;
+}
+
+.preview-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #86503d;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.preview-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #f3f1ee;
+  border-radius: 12px;
+}
+
+.preview-card h3 {
+  margin: 10px 0 4px;
+  font-size: 15px;
+  color: #222;
+}
+
+.preview-card p {
+  margin: 0;
+  font-size: 12px;
+  color: #7d7d7d;
+}
+
+.vacio {
+  height: 180px;
+  border-radius: 12px;
+  background: #f3f1ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  padding: 15px;
+}
+
+.quitar {
+  margin-top: 12px;
+  border: none;
+  background: #fff0ea;
+  color: #ed5028;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.guardar {
+  width: 100%;
+  margin-top: 16px;
+  border: none;
+  background: #ed5028;
+  color: white;
+  border-radius: 24px;
+  min-height: 46px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.prendas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px #00000012;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.tarjeta.seleccionada {
+  border-color: #ed5028;
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  background: #f1efec;
+  display: block;
+}
+
+.datos {
+  padding: 10px;
+}
+
+.datos h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #222;
+}
+
+.datos p {
+  margin: 0;
+  font-size: 11px;
+  color: #8b8b8b;
+}
+
+.outfits-guardados {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.outfit-guardado {
+  background: white;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 3px 8px #00000010;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mini-prendas {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mini-prendas img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  background: #f4f2ef;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.eliminar {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #fff0ea;
+  color: #c65435;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.eliminar ion-icon {
+  font-size: 20px;
+}
+
+.sin-outfits {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  color: #888;
+  font-size: 12px;
+}
+
+ion-toast.toast-swapcloset-exito {
+  --background: #86503d;
+  --color: #ffffff;
+  --border-radius: 15px;
+  --box-shadow: 0 5px 20px #00000024;
+  --button-color: #ffffff;
+}
+
+ion-toast.toast-swapcloset-error {
+  --background: #b9422e;
+  --color: #ffffff;
+  --border-radius: 15px;
+  --box-shadow: 0 5px 20px #00000024;
+  --button-color: #ffffff;
+}
+
+/* Mantener el contraste en modo oscuro */
+:root.ion-palette-dark ion-toast.toast-swapcloset-exito {
+  --background: #a86850;
+  --color: #ffffff;
+}
+
+:root.ion-palette-dark ion-toast.toast-swapcloset-error {
+  --background: #b9422e;
+  --color: #ffffff;
+}
+
+
+@media (min-width: 600px) {
+  .preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+

@@ -1,0 +1,70 @@
+<ion-content class="pagina-favoritos">
+  <div class="contenido-favoritos">
+    <header class="cabecera-favoritos">
+      <a
+        routerLink="/principal"
+        class="volver-favoritos"
+        aria-label="Volver a explorar">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </a>
+
+      <div class="titulo-favoritos">
+        <h1>Mis favoritos</h1>
+        <p>Tus prendas guardadas</p>
+      </div>
+
+      <img
+        src="assets/icon/logo.png"
+        alt="SwapCloset"
+        class="logo-favoritos">
+    </header>
+
+    <!--contador-->
+    <div class="resumen-favoritos">
+      <ion-icon name="heart"></ion-icon>
+      <span>
+        {{ prendasFavoritas.length }}
+        prendas favoritas
+      </span>
+    </div>
+
+    <!--listado-->
+    <div class="lista-favoritos">
+      @for (prenda of prendasFavoritas; track prenda.id) {
+        <article class="tarjeta-favorito">
+
+          <a
+            class="enlace-prenda-favorita"
+            [routerLink]="['/detalle', prenda.id]">
+
+            <img
+              [src]="prenda.imagen"
+              [alt]="prenda.nombre">
+
+            <div class="datos-favorito">
+              <strong>{{ prenda.nombre }}</strong>
+              <p>{{ prenda.tipo }} · {{ prenda.talla }}
+              </p>
+            </div>
+          </a>
+
+          <button
+            type="button"
+            class="quitar-favorito"
+            [attr.aria-label]="'Quitar ' + prenda.nombre + ' de favoritos'"
+            (click)="quitarFavorito(prenda.id, $event)">
+            <ion-icon name="heart"></ion-icon>
+          </button>
+        </article>
+
+      } @empty {
+        <div class="sin-favoritos">
+          <ion-icon name="heart-outline"></ion-icon>
+          <h2>Aún no tienes favoritos</h2>
+          <p>Explora SwapCloset y pulsa el corazón de las prendas que más te gusten.</p>
+          <a routerLink="/principal"> Explorar prendas </a>
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

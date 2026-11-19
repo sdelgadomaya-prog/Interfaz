@@ -1,0 +1,302 @@
+<ion-content class="perfil">
+  <main class="contenido">
+    <section class="cabecera">
+
+      <a class="volver" routerLink="/principal">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </a>
+
+      <div class="usuario">
+        <img
+          class="foto-perfil"
+          src="assets/icon/saul-perfil.jpg"
+          alt="Mi foto de perfil">
+
+        <div class="datos-usuario">
+          <h2>{{ nombre }} {{ apellidos }}</h2>
+          <p>{{ ciudad }}</p>
+
+          @if (biografia) {
+            <p class="biografia">{{ biografia }}</p>
+          }
+        </div>
+
+        <img
+          class="logo-perfil"
+          src="assets/icon/logo.png"
+          alt="SwapCloset">
+      </div>
+
+      <div class="acciones-perfil">
+        <button class="editar" routerLink="/editar-perfil">
+          EDITAR PERFIL
+        </button>
+
+        <div class="valoracion">
+          <strong>★★★★★ 4,8</strong>
+          <p>24 reseñas</p>
+        </div>
+      </div>
+
+      <div class="configuracion-tema">
+        <div class="texto-tema">
+          <strong>Apariencia</strong>
+          <p>{{ modoOscuro ? 'Modo oscuro' : 'Modo claro' }} </p>
+        </div>
+
+        <button
+          type="button"
+          class="interruptor"
+          [class.activado]="modoOscuro"
+          [attr.aria-pressed]="modoOscuro"
+          aria-label="Cambiar modo claro u oscuro"
+          (click)="cambiarTema()">
+          <span></span>
+        </button>
+      </div>
+    </section>
+
+    <a
+      class="acceso-solicitudes"
+      routerLink="/mis-solicitudes">
+
+      <div class="icono-solicitudes">
+        <ion-icon name="clipboard-outline"></ion-icon>
+      </div>
+
+      <div class="texto-solicitudes">
+        <strong>Mis solicitudes</strong>
+        <p>Consulta tus préstamos e intercambios</p>
+      </div>
+      <span class="flecha-solicitudes">›</span>
+    </a>
+
+    <section class="informacion">
+      <button
+        type="button"
+        class="cuadro"
+        (click)="avisoDeposito = true">
+        <strong>Depósito de garantía</strong>
+        <p>70,00 €</p>
+      </button>
+
+      <div class="cuadro">
+        <strong>Ropa prestada</strong>
+        <p>2 intercambios</p>
+      </div>
+
+      <div class="cuadro">
+        <strong>Estilos</strong>
+        <p>Casual, Vintage, Streetwear</p>
+      </div>
+
+      <div class="cuadro">
+        <strong>Selecciona tu talla</strong>
+
+        <div class="tallas">
+          <span>S</span>
+          <span>M</span>
+          <span>L</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="estadisticas">
+      <div>
+        <strong>12</strong>
+        <span>Intercambios</span>
+      </div>
+
+      <div>
+        <strong>8</strong>
+        <span>Préstamos</span>
+      </div>
+
+      <div>
+        <strong>3</strong>
+        <span>Prendas activas</span>
+      </div>
+    </section>
+
+    <nav class="pestanas">
+      <button
+        type="button"
+        [class.activa]="apartado === 'closet'"
+        (click)="cambiarApartado('closet')">
+        MI CLOSET
+      </button>
+
+      <button
+        type="button"
+        [class.activa]="apartado === 'resenas'"
+        (click)="cambiarApartado('resenas')">
+        RESEÑAS
+      </button>
+    </nav>
+
+    @if (apartado === 'closet') {
+      @if (solicitudesPendientes.length > 0) {
+
+        <div class="titulo-seccion">
+          <h3>Solicitudes recibidas</h3>
+          <span>{{ solicitudesPendientes.length }} pendiente(s)</span>
+        </div>
+
+        @for (solicitud of solicitudesPendientes;
+          track solicitud.id) {
+          <article class="solicitud">
+            <div class="solicitud-datos">
+
+              <img
+                [src]="solicitud.imagen"
+                [alt]="solicitud.nombre">
+
+              <div class="solicitud-texto">
+                <span class="etiqueta-pendiente"> Nueva solicitud </span>
+                <h4>{{ solicitud.nombre }}</h4>
+
+                <p>
+                  {{ solicitud.solicitante }} ha solicitado un
+                  {{ nombreOperacion(solicitud.operacion).toLowerCase() }}.
+                </p>
+              </div>
+            </div>
+
+            <div class="botones-respuesta">
+              <button
+                type="button"
+                class="rechazar"
+                (click)="rechazarSolicitud(solicitud.id)">
+                Rechazar
+              </button>
+
+              <button
+                type="button"
+                class="aceptar"
+                (click)="aceptarSolicitud(solicitud.id)">
+                Aceptar
+              </button>
+            </div>
+          </article>
+        }
+      }
+
+      <div class="titulo-seccion titulo-prendas">
+        <h3>Mis prendas</h3>
+        <span>{{ prendas.length }} prendas</span>
+      </div>
+
+      <div class="prendas">
+        @for (prenda of prendas; track prenda.id) {
+          <article class="tarjeta">
+            <div class="imagen-prenda">
+              <img
+                [src]="prenda.imagen"
+                [alt]="prenda.nombre">
+            </div>
+
+            <div class="datos-prenda">
+              <h4>{{ prenda.nombre }}</h4>
+              <p class="talla-prenda">
+                Talla {{ prenda.talla }}
+              </p>
+              <p class="tipo-prenda">{{ nombreOperacion(prenda.operacion) }} </p>
+
+              <div
+                class="estado"
+                [class.pendiente]="colorEstado(prenda) === 'pendiente'"
+                [class.curso]="colorEstado(prenda) === 'curso'"
+                [class.rechazada]="colorEstado(prenda) === 'rechazada'"
+                [class.disponible]="colorEstado(prenda) === 'disponible'">
+
+                <span class="punto"></span>
+                {{ textoEstado(prenda) }}
+              </div>
+
+              @if (prenda.estado === 'curso') {
+                <p class="fecha">
+                  {{ prenda.fecha
+                  ? 'Hasta ' + prenda.fecha
+                  : 'Fecha por concretar' }}
+                </p>
+              }
+
+              @if (prenda.estado === 'aceptada') {
+                <p class="fecha">
+                  Pendiente de acordar los detalles
+                </p>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+
+    @if (apartado === 'resenas') {
+      <div class="titulo-seccion">
+        <h3>Reseñas recibidas</h3>
+      </div>
+
+      <div class="resenas">
+        @for (resena of resenas; track resena.nombre) {
+          <article class="resena">
+            <div class="resena-cabecera">
+              <strong>{{ resena.nombre }}</strong>
+              <span>★★★★★</span>
+            </div>
+            <p>{{ resena.comentario }}</p>
+          </article>
+        }
+      </div>
+    }
+  </main>
+</ion-content>
+
+@if (avisoDeposito) {
+  <div class="fondo-aviso">
+    <div class="aviso">
+      <h3>Depósito de garantía</h3>
+      <strong>70,00 €</strong>
+      <p> Este depósito de garantía sirve para proteger las prendas durante los préstamos.
+        Si la prenda se devuelve en buen estado  y dentro del plazo acordado, el depósito  se libera.
+        Esta información es una simulación  de la aplicación.
+      </p>
+
+      <button
+        type="button"
+        (click)="avisoDeposito = false">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+}
+
+<footer class="menu">
+
+  <a class="opcion" routerLink="/principal">
+    <ion-icon name="search-outline"></ion-icon>
+    <span>Explorar</span>
+  </a>
+
+  <a class="opcion" routerLink="/chats">
+    <ion-icon name="chatbubble-outline"></ion-icon>
+    <span>Chats</span>
+  </a>
+
+  <button
+    type="button"
+    class="anadir"
+    routerLink="/publicar-prenda"
+    aria-label="Añadir prenda">
+
+    <ion-icon name="add-outline"></ion-icon>
+
+  </button>
+
+  <div class="opcion seleccionada">
+    <ion-icon name="person-outline"></ion-icon>
+    <span>Perfil</span>
+  </div>
+</footer>
+

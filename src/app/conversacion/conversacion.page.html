@@ -1,0 +1,316 @@
+<ion-content class="pagina-chat">
+  <div class="contenido-chat">
+    <header class="cabecera">
+      <a class="volver" routerLink="/chats">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </a>
+
+      <!--acceso a perfil publico-->
+      @if (id === '1' || id === '2' ||
+      id === '3' || id === '4') {
+        <a
+          class="enlace-perfil-publico"
+          [routerLink]="['/usuario', id]"
+          [attr.aria-label]="'Ver perfil de ' + nombre">
+
+          <img
+            class="foto-usuario"
+            [src]="imagen"
+            [alt]="nombre"
+            (error)="fotoNoEncontrada()">
+
+          <div class="informacion-usuario">
+            <h2>{{ nombre }}</h2>
+            <p>Ver perfil público ›</p>
+          </div>
+        </a>
+      } @else {
+        <img
+          class="foto-usuario"
+          [src]="imagen"
+          [alt]="nombre"
+          (error)="fotoNoEncontrada()">
+
+        <div class="informacion-usuario">
+          <h2>{{ nombre }}</h2>
+          <p>Conversación privada</p>
+        </div>
+
+      }
+
+    </header>
+    <section class="mensajes">
+      @for (item of mensajes; track $index) {
+        <div
+          class="fila-mensaje"
+          [class.mio]="item.mio">
+
+          <div
+            class="burbuja"
+            [class.burbuja-mia]="item.mio">
+            {{ item.texto }}
+          </div>
+        </div>
+      }
+    </section>
+
+    <!--solicitud cancelada-->
+    @if (solicitudCancelada) {
+      <section class="tarjeta-operacion">
+        <div class="operacion-cabecera">
+          <ion-icon name="time-outline"></ion-icon>
+          <div>
+            <h3>Solicitud cancelada</h3>
+            <p>Has cancelado tu solicitud de
+              {{ nombreOperacion }} con {{ nombre }}.
+            </p>
+          </div>
+        </div>
+
+        <div class="estado-cancelado">
+          Cancelada correctamente
+        </div>
+      </section>
+    }
+
+    <!--solicitud enviada-->
+    @if (solicitudPendiente) {
+      <section class="tarjeta-operacion">
+        <div class="operacion-cabecera">
+          <ion-icon name="time-outline"></ion-icon>
+          <div>
+            <h3>Solicitud pendiente</h3>
+            <p>Has solicitado un {{ nombreOperacion }}.
+              Estamos esperando la respuesta de {{ nombre }}.
+            </p>
+          </div>
+        </div>
+        <div class="estado-pendiente">
+          Pendiente de respuesta
+        </div>
+
+        <!--cancelar soli alvaro-->
+        @if (id === '1') {
+          @if (!confirmarCancelacion) {
+            <button
+              type="button"
+              class="boton-cancelar-solicitud"
+              (click)="prepararCancelacion()">
+              Cancelar solicitud
+            </button>
+
+          } @else {
+            <!--confirmacion dentro de la app-->
+            <div class="confirmacion-cancelacion">
+              <p>¿Seguro que quieres cancelar esta solicitud de préstamo?
+              </p>
+
+              <div class="botones-cancelacion">
+                <button
+                  type="button"
+                  class="volver-cancelacion"
+                  (click)="cerrarCancelacion()">
+                  Volver
+                </button>
+
+                <button
+                  type="button"
+                  class="confirmar-cancelacion"
+                  (click)="cancelarSolicitud()">
+                  Sí, cancelar
+                </button>
+              </div>
+            </div>
+          }
+        }
+      </section>
+    }
+
+    <!--solicitu recibida de daniel-->
+    @if (solicitudRecibida) {
+      <section class="tarjeta-operacion">
+        <div class="operacion-cabecera">
+          <ion-icon name="time-outline"></ion-icon>
+          <div>
+            <h3>Nueva solicitud recibida</h3>
+            <p>
+              {{ nombre }} quiere realizar un
+              {{ nombreOperacion }} contigo.
+              ¿Quieres aceptar su propuesta?
+            </p>
+          </div>
+        </div>
+
+        <div class="botones-solicitud">
+          <button
+            type="button"
+            class="boton-rechazar"
+            (click)="rechazarSolicitud()">
+            Rechazar
+          </button>
+
+          <button
+            type="button"
+            class="boton-aceptar"
+            (click)="aceptarSolicitud()">
+            Aceptar
+          </button>
+        </div>
+      </section>
+    }
+
+    <!--solicitud rechazada-->
+    @if (solicitudRechazada) {
+      <section class="tarjeta-operacion">
+        <div class="estado-rechazado">
+          <h3>Solicitud rechazada</h3>
+          <p>Has rechazado la solicitud de {{ nombre }}.
+            Puedes seguir hablando con esta persona.
+          </p>
+        </div>
+      </section>
+    }
+
+    <!--operacion en curso-->
+    @if (solicitudAceptada) {
+      <section class="tarjeta-operacion">
+        <div class="operacion-cabecera">
+          <ion-icon name="checkmark-circle-outline">
+          </ion-icon>
+          <div>
+            <h3>
+              {{ tipoOperacion === 'prestamo'
+              ? 'Préstamo en curso'
+              : 'Intercambio en curso' }}
+            </h3>
+
+            <p>
+              La solicitud ha sido aceptada.
+              Al finalizar la operación,
+              podrás valorar tu experiencia.
+            </p>
+          </div>
+        </div>
+
+        @if (!confirmarFinalizacion) {
+          <button
+            type="button"
+            class="boton-secundario"
+            (click)="prepararFinalizacion()">
+            Marcar como finalizada
+          </button>
+        } @else {
+          <div class="confirmar">
+            <p>
+              ¿Confirmas que el
+              {{ nombreOperacion }}
+              ha terminado correctamente?
+            </p>
+            <div class="botones-confirmar">
+              <button
+                type="button"
+                (click)="cancelarFinalizacion()">
+                Cancelar
+              </button>
+
+              <button
+                type="button"
+                class="confirmar-si"
+                (click)="finalizarOperacion()">
+                Sí, finalizar
+              </button>
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    <!--operacion finalizada-->
+    @if (operacionFinalizada) {
+      <section class="tarjeta-operacion">
+        <div class="operacion-cabecera">
+          <ion-icon name="checkmark-circle-outline">
+          </ion-icon>
+
+          <div>
+            <h3>Operación finalizada</h3>
+            <p>
+              Has completado el
+              {{ nombreOperacion }}
+              con {{ nombre }}.
+            </p>
+          </div>
+        </div>
+
+        @if (!resenaEnviada) {
+          <button
+            type="button"
+            class="boton-valorar"
+            (click)="valorarExperiencia()">
+
+            <ion-icon name="star-outline"></ion-icon>
+            Valorar experiencia
+          </button>
+
+        } @else {
+          <div class="resena-enviada">
+            <ion-icon name="checkmark-circle-outline">
+            </ion-icon>
+
+            Reseña enviada correctamente
+          </div>
+        }
+      </section>
+    }
+
+    <div class="escribir">
+
+      <input
+        type="text"
+        name="mensaje"
+        [(ngModel)]="mensaje"
+        (keyup.enter)="enviarMensaje()"
+        placeholder="Escribe un mensaje...">
+
+      <button
+        type="button"
+        aria-label="Enviar mensaje"
+        (click)="enviarMensaje()">
+
+        <ion-icon name="send-outline"></ion-icon>
+      </button>
+    </div>
+  </div>
+</ion-content>
+
+<!--menu inferior-->
+<nav class="menu">
+
+  <a class="opcion" routerLink="/principal">
+    <ion-icon name="search-outline"></ion-icon>
+    <span>Explorar</span>
+  </a>
+
+  <a class="opcion seleccionada" routerLink="/chats">
+    <ion-icon name="chatbubble-outline"></ion-icon>
+    <span>Chats</span>
+  </a>
+
+  <button
+    type="button"
+    class="anadir"
+    routerLink="/publicar-prenda"
+    aria-label="Añadir prenda">
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+  <a class="opcion" routerLink="/perfil">
+    <ion-icon name="person-outline"></ion-icon>
+    <span>Perfil</span>
+  </a>
+</nav>
+
+
+
+
+

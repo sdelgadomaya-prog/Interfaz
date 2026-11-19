@@ -1,0 +1,87 @@
+<ion-content class="editar-perfil">
+  <div class="contenido">
+    <a class="volver" routerLink="/perfil">&#8592;</a>
+    <h1>Editar Perfil</h1>
+
+    <div class="editar-foto">
+      <img
+        class="foto-actual"
+        src="assets/icon/saul-perfil.jpg"
+        (error)="fotoNoEncontrada()"
+        alt="Foto de perfil"
+      >
+
+      <div class="opciones-foto">
+        <label
+          class="boton-foto"
+          for="nueva-foto">
+          Cambiar fotografía
+        </label>
+        <p>Selecciona una imagen de tu galería</p>
+        <input
+          id="nueva-foto"
+          type="file"
+          accept="image/*"
+          (change)="cambiarFoto($event)"
+          hidden>
+      </div>
+    </div>
+
+    <form class="formulario" (ngSubmit)="guardar()">
+      <!-- NOMBRE -->
+      <label for="nombre">Nombre</label>
+      <input
+        id="nombre"
+        type="text"
+        name="nombre"
+        [(ngModel)]="nombre">
+
+      <label for="apellidos">Apellidos</label>
+      <input
+        id="apellidos"
+        type="text"
+        name="apellidos"
+        [(ngModel)]="apellidos">
+
+      <label for="ciudad">Ciudad</label>
+
+      <input
+        id="ciudad"
+        type="text"
+        name="ciudad"
+        [(ngModel)]="ciudad">
+
+      <label for="biografia">Biografía</label>
+
+      <textarea
+        id="biografia"
+        name="biografia"
+        rows="3"
+        [(ngModel)]="biografia">
+      </textarea>
+
+      <label for="talla">Talla</label>
+
+      <select
+        id="talla"
+        name="talla"
+        [(ngModel)]="talla">
+
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+
+      @if (errorFoto) {
+        <p class="error-foto">{{ errorFoto }}</p>
+      }
+
+      <button class="guardar" type="submit">
+        Guardar
+      </button>
+    </form>
+  </div>
+</ion-content>
+

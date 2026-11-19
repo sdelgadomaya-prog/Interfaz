@@ -1,0 +1,398 @@
+<ion-content [fullscreen]="true" class="pagina-admin">
+  <main class="contenido-admin">
+
+    <!--la cabecera-->
+    <header class="cabecera-admin">
+      <div>
+        <p class="etiqueta">SWAPCLOSET</p>
+        <h1>Administración</h1>
+        <p class="subtitulo">Gestiona tu comunidad</p>
+      </div>
+      <img
+        src="assets/icon/logo.png"
+        alt="SwapCloset"
+        class="logo-admin"
+      >
+    </header>
+
+    <!-- estadisticas-->
+    <section class="estadisticas-admin">
+      <div class="cuadro-admin">
+        <span>Usuarios</span>
+        <strong>{{ totalUsuarios }}</strong>
+      </div>
+
+      <div class="cuadro-admin">
+        <span>Prendas activas</span>
+        <strong>{{ totalPrendas }}</strong>
+      </div>
+
+      <div class="cuadro-admin">
+        <span>Incidencias</span>
+        <strong>{{ incidenciasPendientes }}</strong>
+      </div>
+    </section>
+
+    <!--las cuatros pestañas-->
+    <nav class="pestanas-admin">
+      <button
+        type="button"
+        [class.activa]="pestana === 'usuarios'"
+        (click)="cambiarPestana('usuarios')">
+        Usuarios
+      </button>
+
+      <button
+        type="button"
+        [class.activa]="pestana === 'prendas'"
+        (click)="cambiarPestana('prendas')">
+        Prendas
+      </button>
+
+      <button
+        type="button"
+        [class.activa]="pestana === 'incidencias'"
+        (click)="cambiarPestana('incidencias')">
+        Incidencias
+      </button>
+
+      <button
+        type="button"
+        [class.activa]="pestana === 'perfil'"
+        (click)="cambiarPestana('perfil')">
+        Mi perfil
+      </button>
+    </nav>
+
+    <!--barra de busq-->
+    @if (pestana !== 'perfil') {
+      <div class="buscador-admin">
+        <span class="icono-busqueda">⌕</span>
+        <input
+          type="search"
+          name="busqueda"
+          [(ngModel)]="busqueda"
+          [placeholder]="pestana === 'usuarios'
+            ? 'Buscar usuario o correo...'
+            : pestana === 'prendas'
+            ? 'Buscar prenda o propietario...'
+            : 'Buscar incidencia o usuario...'"
+          aria-label="Buscar en administración">
+      </div>
+    }
+
+    <!--los usuarios-->
+    @if (pestana === 'usuarios') {
+      <section class="listado-admin">
+        <h2>Usuarios registrados</h2>
+        @for (usuario of usuariosFiltrados; track usuario.id) {
+          <article class="tarjeta-admin">
+
+            @if (usuario.foto) {
+              <img
+                class="avatar-admin"
+                [src]="usuario.foto"
+                [alt]="usuario.nombre">
+            } @else {
+              <div class="avatar-admin avatar-iniciales">
+                {{ usuario.nombre.charAt(0) }}
+              </div>
+            }
+
+            <div class="datos-admin">
+              <h3>{{ usuario.nombre }}</h3>
+              <p>{{ usuario.correo }}</p>
+
+              <span
+                class="estado"
+                [class.estado-alerta]="usuario.estado === 'Bloqueado'">
+                {{ usuario.estado }}
+              </span>
+            </div>
+
+            <button
+              class="boton-accion"
+              type="button"
+              (click)="cambiarEstadoUsuario(usuario)">
+
+              @if (usuario.estado === 'Activo') {
+                Bloquear
+              } @else {
+                Desbloquear
+              }
+            </button>
+          </article>
+
+        } @empty {
+          <p class="sin-resultados">
+            No se han encontrado usuarios.
+          </p>
+        }
+      </section>
+    }
+
+    <!--las prendas-->
+    @if (pestana === 'prendas') {
+      <section class="listado-admin">
+        <h2>Gestión de prendas</h2>
+
+        @for (prenda of prendasFiltradas; track prenda.id) {
+          <article class="tarjeta-admin">
+
+            <div class="datos-admin">
+              <h3>{{ prenda.nombre }}</h3>
+              <p>Propietario: {{ prenda.propietario }}</p>
+
+              <span
+                class="estado"
+                [class.estado-alerta]="prenda.estado === 'Oculta'">
+                {{ prenda.estado }}
+              </span>
+            </div>
+
+            <button
+              class="boton-accion"
+              type="button"
+              (click)="cambiarEstadoPrenda(prenda)">
+
+              @if (prenda.estado === 'Publicada') {
+                Ocultar
+              } @else {
+                Publicar
+              }
+            </button>
+          </article>
+
+        } @empty {
+          <p class="sin-resultados">
+            No se han encontrado prendas.
+          </p>
+        }
+      </section>
+    }
+
+    <!--las incidencias-->
+    @if (pestana === 'incidencias') {
+      <section class="listado-admin">
+        <h2>Incidencias recibidas</h2>
+
+        @for (incidencia of incidenciasFiltradas;
+          track incidencia.id) {
+
+          <article class="tarjeta-admin">
+
+            <div class="datos-admin">
+              <h3>{{ incidencia.asunto }}</h3>
+              <p>Usuario: {{ incidencia.usuario }}</p>
+
+              <span
+                class="estado"
+                [class.estado-alerta]="!incidencia.resuelta">
+
+                @if (incidencia.resuelta) {
+                  Resuelta
+                } @else {
+                  Pendiente
+                }
+              </span>
+            </div>
+
+            <button
+              class="boton-accion"
+              type="button"
+              (click)="cambiarEstadoIncidencia(incidencia)">
+
+              @if (incidencia.resuelta) {
+                Reabrir
+              } @else {
+                Resolver
+              }
+            </button>
+          </article>
+
+        }
+        @empty {
+          <p class="sin-resultados">No se han encontrado incidencias.</p>
+        }
+      </section>
+    }
+
+    <!--mi perfil-->
+    @if (pestana === 'perfil') {
+      <section class="seccion-perfil-admin">
+        <h2>Mi perfil</h2>
+
+        <!--datos del admin-->
+        <div class="tarjeta-perfil-admin">
+          <div class="cabecera-perfil-admin">
+            <div class="foto-perfil-admin">
+              {{ nombreAdmin.charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="identidad-admin">
+              <h3>{{ nombreAdmin }}</h3>
+              <p>{{ correoAdmin }}</p>
+              <span class="etiqueta-rol">
+                Administrador
+              </span>
+            </div>
+          </div>
+
+          <!--los mensajes-->
+          @if (mensajePerfil) {
+            <p class="mensaje-exito">{{ mensajePerfil }}</p>
+          }
+
+          @if (errorPerfil) {
+            <p class="mensaje-error-admin">{{ errorPerfil }}</p>
+          }
+
+          <!--editar los datos-->
+          <button
+            type="button"
+            class="opcion-perfil-admin"
+            (click)="abrirEditarPerfil()">
+
+            <span>Editar mis datos</span>
+            <span>›</span>
+          </button>
+
+          @if (editarPerfil) {
+            <div class="formulario-perfil-admin">
+              <label for="nombre-admin">
+                Nombre
+              </label>
+
+              <input
+                id="nombre-admin"
+                type="text"
+                name="nombreAdmin"
+                [(ngModel)]="nuevaNombre">
+
+              <label for="correo-admin">
+                Correo electrónico
+              </label>
+
+              <input
+                id="correo-admin"
+                type="email"
+                name="correoAdmin"
+                [(ngModel)]="nuevoCorreo">
+
+              <button
+                type="button"
+                class="guardar-perfil-admin"
+                (click)="guardarPerfil()">
+                Guardar cambios
+              </button>
+            </div>
+          }
+
+          <!--cambiar la contra-->
+          <button
+            type="button"
+            class="opcion-perfil-admin"
+            (click)="abrirCambiarClave()">
+
+            <span>Cambiar contraseña</span>
+            <span>›</span>
+          </button>
+
+          @if (cambiarClave) {
+            <div class="formulario-perfil-admin">
+              <label for="clave-actual">Contraseña actual</label>
+
+              <input
+                id="clave-actual"
+                type="password"
+                name="claveActual"
+                autocomplete="current-password"
+                [(ngModel)]="claveActual">
+
+              <label for="clave-nueva">
+                Nueva contraseña
+              </label>
+
+              <input
+                id="clave-nueva"
+                type="password"
+                name="claveNueva"
+                autocomplete="new-password"
+                [(ngModel)]="claveNueva">
+
+              <label for="clave-confirmar">
+                Repetir nueva contraseña
+              </label>
+
+              <input
+                id="clave-confirmar"
+                type="password"
+                name="claveConfirmacion"
+                autocomplete="new-password"
+                [(ngModel)]="claveConfirmacion">
+
+              <button
+                type="button"
+                class="guardar-perfil-admin"
+                (click)="guardarClave()">
+                Actualizar contraseña
+              </button>
+            </div>
+          }
+
+          <!--modo claro y oscuro-->
+          <div class="opcion-tema-admin">
+            <div>
+              <strong>Apariencia</strong>
+              <p>
+                @if (modoOscuro) {
+                  Modo oscuro
+                } @else {
+                  Modo claro
+                }
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="interruptor-admin"
+              [class.activado]="modoOscuro"
+              [attr.aria-pressed]="modoOscuro"
+              aria-label="Cambiar modo claro u oscuro"
+              (click)="cambiarTema()">
+              <span></span>
+            </button>
+          </div>
+        </div>
+
+        <p class="nota-demo">
+          Perfil de demostración. Los cambios se
+          guardan solamente en este navegador.
+        </p>
+      </section>
+    }
+
+    <!--acceso al informe-->
+    <a
+      class="acceso-informes"
+      routerLink="/informes">
+      <span>Ver informes de actividad</span>
+      <span aria-hidden="true">›</span>
+    </a>
+
+    <!--cerrar la sesion-->
+    <button
+      type="button"
+      class="cerrar-sesion"
+      (click)="cerrarSesion()">
+      Cerrar sesión
+    </button>
+
+    @if (pestana !== 'perfil') {
+      <p class="nota-demo">
+        Panel de demostración con datos locales.
+      </p>
+    }
+  </main>
+</ion-content>
+

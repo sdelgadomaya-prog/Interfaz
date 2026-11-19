@@ -1,0 +1,120 @@
+<ion-content class="pagina-informes">
+  <main class="contenido-informes">
+    <header class="cabecera-informes">
+
+      <a
+        routerLink="/administrador"
+        class="volver-informes"
+        aria-label="Volver al administrador">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </a>
+
+      <div>
+        <p class="etiqueta-informes">SWAPCLOSET</p>
+        <h1>Informes de actividad</h1>
+        <p>Estadísticas de la comunidad</p>
+      </div>
+
+      <img
+        src="assets/icon/logo.png"
+        alt="SwapCloset"
+        class="logo-informes">
+
+    </header>
+    <section class="panel-fechas">
+      <h2>Periodo de consulta</h2>
+      <div class="campos-fechas">
+        <div>
+          <label for="desde">Desde</label>
+          <input
+            id="desde"
+            type="date"
+            name="desde"
+            [(ngModel)]="desde">
+        </div>
+
+        <div>
+          <label for="hasta">Hasta</label>
+          <input
+            id="hasta"
+            type="date"
+            name="hasta"
+            [(ngModel)]="hasta">
+        </div>
+      </div>
+
+      @if (error) {
+        <p class="error-informes">{{ error }}</p>
+      }
+
+      <button
+        type="button"
+        class="boton-consultar"
+        (click)="consultarInforme()">
+        Consultar informe
+      </button>
+    </section>
+
+    <!--las estadisticas-->
+    <section class="estadisticas-informes">
+
+      <div class="cuadro-informe">
+        <strong>{{ totalPublicaciones }}</strong>
+        <span>Publicaciones</span>
+      </div>
+
+      <div class="cuadro-informe">
+        <strong>{{ totalIntercambios }}</strong>
+        <span>Intercambios</span>
+      </div>
+
+      <div class="cuadro-informe">
+        <strong>{{ totalPrestamos }}</strong>
+        <span>Préstamos</span>
+      </div>
+
+    </section>
+
+    <!--grafico por categ-->
+    <section class="grafico-informes">
+
+      <div class="cabecera-grafico">
+        <ion-icon name="bar-chart-outline"></ion-icon>
+        <h2>Publicaciones por categoría</h2>
+      </div>
+
+      @if (totalPublicaciones > 0) {
+        @for (categoria of categorias; track categoria) {
+          <div class="fila-grafico">
+
+            <div class="datos-grafico">
+              <span>{{ categoria }}</span>
+              <strong>
+                {{ publicacionesCategoria(categoria) }}
+              </strong>
+            </div>
+
+            <div class="fondo-barra">
+              <div
+                class="barra"
+                [style.width.%]="porcentajeCategoria(categoria)">
+              </div>
+            </div>
+          </div>
+        }
+      } @else {
+        <p class="sin-actividad">
+          No hay publicaciones en el periodo seleccionado.
+        </p>
+      }
+
+    </section>
+    <section class="resumen-informes">
+      <h2>Resumen del periodo</h2>
+      <p>Entre el {{ desde }} y el {{ hasta }} se han registrado <strong>{{ resultados.length }} actividades</strong> en esta demostración. </p>
+    </section>
+
+    <p class="nota-informes"> Datos de demostración. Más adelante se consultarán  desde Spring Boot. </p>
+  </main>
+</ion-content>
+

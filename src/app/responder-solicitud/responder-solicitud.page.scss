@@ -1,0 +1,60 @@
+.respuesta {
+  --background: #f5f1eb;
+}
+
+.contenido {
+  padding: 25px;
+  min-height: 100%;
+}
+
+.volver {
+  width: 35px;
+  height: 35px;
+  background: #d60016;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-size: 25px;
+}
+
+h2 {
+  margin-top: 80px;
+  font-size: 16px;
+  font-weight: normal;
+  color: black;
+  text-align: center;
+}
+
+.opciones {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 55px;
+  text-align: center;
+}
+
+.opciones button {
+  width: 65px;
+  height: 65px;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 48px;
+  cursor: pointer;
+}
+
+.denegar {
+  background: #ed1027;
+}
+
+.aceptar {
+  background: #00c853;
+}
+
+.opciones p {
+  color: black;
+  font-size: 11px;
+  margin-top: 12px;
+}

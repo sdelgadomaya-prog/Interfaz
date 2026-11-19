@@ -1,0 +1,485 @@
+.pagina-chat {
+  --background: #f5f1eb;
+}
+
+.contenido-chat {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 16px 18px 205px;
+  box-sizing: border-box;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border-radius: 17px;
+  padding: 14px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 10px #00000010;
+}
+
+.volver {
+  display: grid;
+  place-items: center;
+  color: #ed5028;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.volver ion-icon {
+  font-size: 25px;
+}
+
+.foto-usuario {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eeeeee;
+  flex-shrink: 0;
+}
+
+.informacion-usuario {
+  flex: 1;
+  min-width: 0;
+}
+
+.informacion-usuario h2 {
+  color: #252525;
+  font-size: 16px;
+  margin: 0 0 4px;
+  font-weight: bold;
+}
+
+.informacion-usuario p {
+  color: #999;
+  font-size: 11px;
+  margin: 0;
+}
+
+.mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.fila-mensaje {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.fila-mensaje.mio {
+  justify-content: flex-end;
+}
+
+.burbuja {
+  max-width: 80%;
+  padding: 13px 15px;
+  background: white;
+  color: #333;
+  border-radius: 16px 16px 16px 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 2px 6px #00000010;
+  overflow-wrap: anywhere;
+}
+
+.burbuja-mia {
+  background: #ed5028;
+  color: white;
+  border-radius: 16px 16px 4px 16px;
+}
+
+/*tarjeta de solicitud*/
+.tarjeta-operacion {
+  background: white;
+  border: 1px solid #e8ded5;
+  border-radius: 15px;
+  padding: 16px;
+  margin: 24px 0 16px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.operacion-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.operacion-cabecera ion-icon {
+  color: #098655;
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.operacion-cabecera h3 {
+  color: #222;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 0 0 6px;
+}
+
+.operacion-cabecera p {
+  color: #888;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/*solicitud pendiente*/
+.estado-pendiente {
+  color: #b56b17;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 10px;
+  background: #fff6ea;
+  border-radius: 9px;
+  text-align: center;
+}
+
+/*rechazada*/
+.estado-rechazado h3 {
+  color: #b42318;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.estado-rechazado p {
+  color: #777;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/*elegir aceptar o no*/
+.botones-solicitud {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.botones-solicitud button {
+  flex: 1;
+  min-height: 43px;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.boton-rechazar {
+  background: #f8e9e7;
+  color: #b42318;
+}
+
+.boton-aceptar {
+  background: #86503d;
+  color: white;
+}
+
+/*finalizar*/
+.boton-secundario,
+.boton-valorar {
+  width: 100%;
+  min-height: 43px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.boton-secundario {
+  background: #86503d;
+}
+
+.boton-valorar {
+  background: #ed5028;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.boton-valorar ion-icon {
+  font-size: 18px;
+}
+
+/*confirmar */
+.confirmar {
+  background: #f9f5f0;
+  padding: 13px;
+  border-radius: 10px;
+}
+
+.confirmar p {
+  color: #333;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.botones-confirmar {
+  display: flex;
+  gap: 10px;
+}
+
+.botones-confirmar button {
+  flex: 1;
+  min-height: 38px;
+  border: none;
+  border-radius: 9px;
+  background: #e8e2dc;
+  color: #444;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.botones-confirmar .confirmar-si {
+  background: #087a4e;
+  color: white;
+}
+
+.resena-enviada {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #087a4e;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.resena-enviada ion-icon {
+  font-size: 22px;
+}
+
+/* CAJA PARA ESCRIBIR */
+.escribir {
+  position: fixed;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: calc(100% - 36px);
+  max-width: 464px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: white;
+  border: 1px solid #e5ded8;
+  border-radius: 28px;
+  padding: 7px 7px 7px 17px;
+
+  box-sizing: border-box;
+  z-index: 15;
+}
+
+.escribir input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #333;
+  font-size: 12px;
+}
+
+.escribir button {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: #ed5028;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.escribir button ion-icon {
+  font-size: 23px;
+}
+
+.menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+
+  background: #f5f1eb;
+  padding: 10px 15px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #333;
+  text-decoration: none;
+}
+
+.opcion ion-icon {
+  font-size: 22px;
+}
+
+.opcion span {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.opcion.seleccionada {
+  color: #ed5028;
+}
+
+.anadir {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ed5028;
+  color: white;
+  border: none;
+  display: grid;
+  place-items: center;
+}
+
+.anadir ion-icon {
+  font-size: 35px;
+}
+
+.enlace-perfil-publico {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  flex: 1;
+  min-width: 0;
+
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.enlace-perfil-publico .foto-usuario {
+  flex-shrink: 0;
+}
+
+.enlace-perfil-publico .informacion-usuario h2 {
+  color: var(--swap-texto);
+}
+
+.enlace-perfil-publico .informacion-usuario p {
+  color: var(--swap-naranja) !important;
+  font-size: 11px;
+}
+
+/*efecto al pulsar*/
+
+.enlace-perfil-publico:active {
+  opacity: 0.7;
+}
+
+/*boton de cancelar */
+.boton-cancelar-solicitud {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 13px;
+
+  background: transparent;
+  color: var(--swap-marron, #86503d);
+
+  border: 1px solid var(--swap-marron, #86503d);
+  border-radius: 22px;
+
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/*confirmacion*/
+.confirmacion-cancelacion {
+  margin-top: 14px;
+  padding: 14px;
+
+  border-radius: 14px;
+  background: var(--swap-suave, #fff0e9);
+}
+
+.confirmacion-cancelacion p {
+  color: var(--swap-texto, #222222);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 0 0 14px;
+}
+
+.botones-cancelacion {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.botones-cancelacion button {
+  min-height: 39px;
+  border-radius: 22px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.volver-cancelacion {
+  background: var(--swap-tarjeta, #ffffff);
+  color: var(--swap-texto, #222222);
+  border: 1px solid var(--swap-borde, #e5ded8);
+}
+
+.confirmar-cancelacion {
+  background: var(--swap-marron, #86503d);
+  color: #ffffff;
+  border: none;
+}
+
+.estado-cancelado {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+
+  background: var(--swap-suave, #fff0e9);
+  color: var(--swap-marron, #86503d);
+
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/*modo oscuro*/
+:host-context(.ion-palette-dark) .boton-cancelar-solicitud {
+  color: #e4bba8;
+  border-color: #ad6b53;
+}
+
+:host-context(.ion-palette-dark) .confirmar-cancelacion {
+  background: #ad6b53;
+  color: #ffffff;
+}
+
+:host-context(.ion-palette-dark) .estado-cancelado {
+  color: #e4bba8;
+}

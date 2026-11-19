@@ -1,0 +1,46 @@
+<ion-content class="pagina-correcta">
+  <main class="contenido">
+    <header class="cabecera">
+      <h1>Valora tu experiencia</h1>
+      <p>Tu opinión ayuda a mejorar la comunidad de SwapCloset</p>
+    </header>
+
+    <section class="confirmacion">
+      <div class="icono-correcto">
+        <ion-icon name="checkmark-outline"></ion-icon>
+      </div>
+      <h2>¡Reseña publicada correctamente!</h2>
+      <p>
+        Gracias por compartir tu experiencia
+        con la comunidad.
+      </p>
+
+      <a class="continuar"
+         [routerLink]="rutaContinuar">
+        Continuar
+      </a>
+    </section>
+  </main>
+</ion-content>
+
+<nav class="menu">
+  <a class="opcion" routerLink="/principal">
+    <ion-icon name="search-outline"></ion-icon>
+    <span>Explorar</span>
+  </a>
+
+  <a class="opcion" routerLink="/chats">
+    <ion-icon name="chatbubble-outline"></ion-icon>
+    <span>Chats</span>
+  </a>
+
+  <button class="anadir" routerLink="/publicar-prenda">
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+  <a class="opcion" routerLink="/perfil">
+    <ion-icon name="person-outline"></ion-icon>
+    <span>Perfil</span>
+  </a>
+
+</nav>

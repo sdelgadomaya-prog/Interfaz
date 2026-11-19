@@ -1,0 +1,112 @@
+<ion-content class="pagina-usuario-publico">
+  <main class="contenido-usuario-publico">
+    <header class="cabecera-publica">
+
+      <a
+        routerLink="/principal"
+        class="volver-publico"
+        aria-label="Volver a explorar">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </a>
+
+      <h1>Perfil del usuario</h1>
+
+      <img
+        src="assets/icon/logo.png"
+        alt="SwapCloset"
+        class="logo-publico">
+    </header>
+
+    @if (usuario) {
+      <section class="perfil-publico">
+        <div class="datos-principales-publicos">
+          <img
+            [src]="usuario.foto"
+            [alt]="usuario.nombre"
+            class="foto-usuario-publico">
+
+          <div class="datos-usuario-publico">
+            <h2>{{ usuario.nombre }}</h2>
+            <p class="ciudad-publica">
+              <ion-icon name="location-outline"></ion-icon>
+              {{ usuario.ciudad }}
+            </p>
+
+            <p class="valoracion-publica">
+              <ion-icon name="star"></ion-icon>
+              {{ usuario.valoracion }}
+              · {{ usuario.resenas }} reseñas
+            </p>
+          </div>
+        </div>
+
+        <div class="apartado-publico">
+          <h3>Sobre mí</h3>
+          <p>{{ usuario.biografia }}</p>
+        </div>
+
+        <div class="apartado-publico">
+          <h3>Estilos favoritos</h3>
+          <div class="etiquetas-publicas">
+            @for (estilo of usuario.estilos; track estilo) {
+              <span class="etiqueta-publica">
+                {{ estilo }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="apartado-publico">
+          <h3>Tallas habituales</h3>
+          <div class="etiquetas-publicas">
+            @for (talla of usuario.tallas; track talla) {
+              <span class="etiqueta-publica">
+                {{ talla }}
+              </span>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion-prendas-publicas">
+        <h2>Sus prendas</h2>
+        <p class="contador-prendas-publicas">
+          {{ usuario.prendas.length }} prendas disponibles
+        </p>
+
+        <div class="lista-prendas-publicas">
+          @for (prenda of usuario.prendas; track prenda.id) {
+            <a
+              class="tarjeta-prenda-publica"
+              [routerLink]="['/detalle', prenda.id]">
+
+              <img
+                [src]="prenda.imagen"
+                [alt]="prenda.nombre">
+
+              <div class="informacion-prenda-publica">
+
+                <strong>{{ prenda.nombre }}</strong>
+                <p>Talla {{ prenda.talla }}</p>
+              </div>
+            </a>
+          } @empty {
+            <p class="sin-prendas-publicas">
+              Este usuario todavía no tiene prendas disponibles.
+            </p>
+          }
+        </div>
+      </section>
+    } @else {
+      <div class="usuario-no-encontrado">
+        <ion-icon name="shirt-outline"></ion-icon>
+        <h2>Usuario no encontrado</h2>
+        <p> No hemos encontrado el perfil solicitado. </p>
+
+        <a routerLink="/principal">
+          Volver a explorar
+        </a>
+      </div>
+    }
+  </main>
+</ion-content>
