@@ -29,15 +29,25 @@
           [routerLink]="['/usuario', prenda.idUsuario]"
           [attr.aria-label]="'Ver perfil de ' + prenda.propietario">
 
+
           <div class="perfil">
-            <img
-              [src]="prenda.fotoPerfil"
-              [alt]="prenda.propietario">
+            @if (prenda.fotoPerfil) {
+              <img
+                [src]="prenda.fotoPerfil"
+                [alt]="prenda.propietario">
+            } @else {
+              <ion-icon name="person-outline"></ion-icon>
+            }
           </div>
+
 
           <div class="usuario">
             <h3>{{ prenda.propietario }}</h3>
-            <p>{{ prenda.ubicacion }}</p>
+
+            @if (prenda.ubicacion) {
+              <p>{{ prenda.ubicacion }}</p>
+            }
+
             <span class="ver-perfil">Ver perfil público ›</span>
           </div>
         </a>
@@ -52,32 +62,30 @@
         <a class="volver" routerLink="/principal">
           &#8592;
         </a>
+
         <div class="tipos">
-          <button
-            type="button"
-            [class.seleccionado]="tipoSeleccionado === 'intercambio'"
-            (click)="elegirTipo('intercambio')">
-            Intercambio
-          </button>
 
-          <button
-            type="button"
-            [class.seleccionado]="tipoSeleccionado === 'prestamo'"
-            (click)="elegirTipo('prestamo')">
-            Préstamo
-          </button>
+          @if (prenda.permiteIntercambio) {
+            <button
+              type="button"
+              [class.seleccionado]="tipoSeleccionado === 'intercambio'"
+              (click)="elegirTipo('intercambio')">
+              Intercambio
+            </button>
+          }
+
+          @if (prenda.permitePrestamo) {
+            <button
+              type="button"
+              [class.seleccionado]="tipoSeleccionado === 'prestamo'"
+              (click)="elegirTipo('prestamo')">
+              Préstamo
+            </button>
+          }
+
         </div>
+
       </div>
-
-      @if (tipoSeleccionado === 'prestamo') {
-        <div class="fechas">
-          <label>Fecha inicio</label>
-          <input type="date">
-
-          <label>Fecha devolución</label>
-          <input type="date">
-        </div>
-      }
 
       <button
         type="button"

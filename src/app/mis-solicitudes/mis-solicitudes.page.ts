@@ -1,8 +1,7 @@
-
-import { Component } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
-
+import { HttpClient } from '@angular/common/http';
 import { addIcons } from 'ionicons';
 import {
   arrowBackOutline,
@@ -39,6 +38,8 @@ interface Solicitud {
   imports: [IonContent, IonIcon, RouterLink]
 })
 export class MisSolicitudesPage {
+  private http = inject(HttpClient);
+  private cd = inject(ChangeDetectorRef);
 
   // Pestaña y filtro seleccionados
   bandeja = 'recibidas';
@@ -47,53 +48,8 @@ export class MisSolicitudesPage {
   private claveEstado = 'swapcloset-estado-v5-';
 
   // Solicitudes de demostración
-  solicitudes: Solicitud[] = [
-
-    {
-      idSolicitud: 101,
-      idUsuario: 1,
-      nombre: 'Álvaro G.',
-      foto: 'assets/icon/Alvaro.png',
-      tipo: 'Préstamo',
-      bandeja: 'enviadas',
-      estado: 'pendiente',
-      descripcion: 'Estás esperando la respuesta de Álvaro.'
-    },
-
-    {
-      idSolicitud: 102,
-      idUsuario: 2,
-      nombre: 'Paula T.',
-      foto: 'assets/icon/Paula.png',
-      tipo: 'Préstamo',
-      bandeja: 'enviadas',
-      estado: 'finalizada',
-      descripcion: 'Tu préstamo con Paula ha finalizado.'
-    },
-
-    {
-      idSolicitud: 103,
-      idUsuario: 3,
-      nombre: 'Daniel C.',
-      foto: 'assets/icon/Daniel.png',
-      tipo: 'Intercambio',
-      bandeja: 'recibidas',
-      estado: 'recibida',
-      descripcion: 'Daniel quiere realizar un intercambio contigo.'
-    },
-
-    {
-      idSolicitud: 104,
-      idUsuario: 4,
-      nombre: 'Sergio L.',
-      foto: 'assets/icon/Sergio.png',
-      tipo: 'Intercambio',
-      bandeja: 'enviadas',
-      estado: 'finalizada',
-      descripcion: 'Tu intercambio con Sergio ha finalizado.'
-    }
-
-  ];
+  // Solicitudes cargadas desde Spring Boot
+  solicitudes: Solicitud[] = [];
 
   constructor() {
     addIcons({
@@ -112,6 +68,8 @@ export class MisSolicitudesPage {
   cambiarBandeja(bandeja: string) {
     this.bandeja = bandeja;
     this.filtro = 'todas';
+    this.cargarSolicitudes();
+
   }
 
   // Cambiar filtro
@@ -121,29 +79,106 @@ export class MisSolicitudesPage {
 
   // Recuperar estados guardados
 
+
   cargarSolicitudes() {
 
-    const estadosValidos: EstadoSolicitud[] = [
-      'pendiente',
-      'recibida',
-      'curso',
-      'rechazada',
-      'finalizada',
-      'cancelada'
-    ];
+    const idUsuario = sessionStorage.getItem('idUsuario');
+    const token = sessionStorage.getItem('token');
 
-    this.solicitudes.forEach(solicitud => {
+    if (!idUsuario || !token) {
+      console.error('No hay una sesión iniciada');
+      this.solicitudes = [];
+      return;
+    }
 
-      const estado = localStorage.getItem(
-        this.claveEstado + solicitud.idUsuario
-      );
+    const bandejaActual = this.bandeja as 'recibidas' | 'enviadas';
 
-      if (estado && estadosValidos.includes(estado as EstadoSolicitud)) {
-        solicitud.estado = estado as EstadoSolicitud;
+    this.http.get<any[]>('/api/v1/solicitudes', {
+      params: {
+        idUsuario: idUsuario,
+        bandeja: bandejaActual
+      },
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }).subscribe({
+
+      next: (datos) => {
+
+        console.log('SOLICITUDES REALES:', datos);
+
+        const solicitudesNuevas: Solicitud[] = datos.map(s => {
+
+          const estadoOriginal = String(s.estado ?? '').toLowerCase();
+
+          let estado: EstadoSolicitud = 'pendiente';
+
+          if (estadoOriginal === 'pendiente' ||
+            estadoOriginal === 'recibida') {
+            estado = bandejaActual === 'recibidas'
+              ? 'recibida'
+              : 'pendiente';
+
+          } else if (estadoOriginal === 'aceptada' ||
+            estadoOriginal === 'curso') {
+            estado = 'curso';
+
+          } else if (estadoOriginal === 'rechazada') {
+            estado = 'rechazada';
+
+          } else if (estadoOriginal === 'finalizada') {
+            estado = 'finalizada';
+
+          } else if (estadoOriginal === 'cancelada') {
+            estado = 'cancelada';
+          }
+
+          const tipo: 'Préstamo' | 'Intercambio' =
+            String(s.tipoSolicitud ?? s.tipo ?? '')
+              .toLowerCase()
+              .includes('prest')
+              ? 'Préstamo'
+              : 'Intercambio';
+
+          return {
+            idSolicitud: Number(s.idSolicitud),
+            idUsuario: Number(
+              s.idUsuarioOrigen ?? s.idUsuarioSolicitante ?? 0
+            ),
+
+            nombre: s.nombrePersona ?? 'Usuario de SwapCloset',
+
+            foto: 'assets/icon/logo.png',
+            tipo: tipo,
+            bandeja: bandejaActual,
+            estado: estado,
+            descripcion: tipo === 'Préstamo'
+              ? 'Solicitud de préstamo de una prenda.'
+              : 'Solicitud de intercambio de prendas.'
+          };
+
+        });
+
+        // Actualizar únicamente la bandeja consultada
+        this.solicitudes = [
+          ...this.solicitudes.filter(
+            s => s.bandeja !== bandejaActual
+          ),
+          ...solicitudesNuevas
+        ];
+
+        this.cd.detectChanges();
+      },
+
+      error: (error) => {
+        console.error('Error al cargar solicitudes:', error);
+        alert('No se han podido cargar las solicitudes.');
+        this.cd.detectChanges();
       }
 
     });
   }
+
 
 
   // Filtrar solicitudes
@@ -216,32 +251,92 @@ export class MisSolicitudesPage {
   }
 
   // Aceptar solicitud
-  aceptarSolicitud(solicitud: Solicitud) {
 
-    if (
-      solicitud.bandeja !== 'recibidas' ||
-      solicitud.estado !== 'recibida'
-    ) {
+  // Cambiar el estado de una solicitud en Spring Boot
+
+  cambiarEstadoSolicitud(
+    solicitud: Solicitud,
+    nuevoEstado: 'Aceptada' | 'Rechazada' | 'Finalizada'
+  ) {
+
+    // Solo se pueden modificar las solicitudes recibidas
+    if (solicitud.bandeja !== 'recibidas') {
       return;
     }
 
-    solicitud.estado = 'curso';
-    this.guardarEstado(solicitud);
+    // Finalizar solo cuando está en curso
+    if (nuevoEstado === 'Finalizada' &&
+      solicitud.estado !== 'curso') {
+      return;
+    }
+
+    // Aceptar y rechazar solo cuando está pendiente
+    if (nuevoEstado !== 'Finalizada' &&
+      solicitud.estado !== 'recibida') {
+      return;
+    }
+
+    const idUsuario = sessionStorage.getItem('idUsuario');
+    const token = sessionStorage.getItem('token');
+
+    if (!idUsuario || !token) {
+      alert('Debes iniciar sesión');
+      return;
+    }
+
+    this.http.patch(
+      `/api/v1/solicitudes/${solicitud.idSolicitud}/estado`,
+      { estado: nuevoEstado },
+      {
+        params: { idUsuario },
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    ).subscribe({
+
+      next: () => {
+
+        if (nuevoEstado === 'Aceptada') {
+          solicitud.estado = 'curso';
+        }
+
+        if (nuevoEstado === 'Rechazada') {
+          solicitud.estado = 'rechazada';
+        }
+
+        if (nuevoEstado === 'Finalizada') {
+          solicitud.estado = 'finalizada';
+        }
+
+        this.cd.detectChanges();
+      },
+
+      error: (error) => {
+        console.error('Error al cambiar estado:', error);
+        alert('No se ha podido actualizar la solicitud');
+        this.cd.detectChanges();
+      }
+
+    });
+  }
+
+
+  // Aceptar solicitud
+  aceptarSolicitud(solicitud: Solicitud) {
+    this.cambiarEstadoSolicitud(solicitud, 'Aceptada');
   }
 
   // Rechazar solicitud
   rechazarSolicitud(solicitud: Solicitud) {
-
-    if (
-      solicitud.bandeja !== 'recibidas' ||
-      solicitud.estado !== 'recibida'
-    ) {
-      return;
-    }
-
-    solicitud.estado = 'rechazada';
-    this.guardarEstado(solicitud);
+    this.cambiarEstadoSolicitud(solicitud, 'Rechazada');
   }
+
+  finalizarSolicitud(solicitud: Solicitud) {
+    this.cambiarEstadoSolicitud(solicitud, 'Finalizada');
+  }
+
+
 
   // Contar solicitudes recibidas pendientes
   get recibidasPendientes(): number {
@@ -251,5 +346,44 @@ export class MisSolicitudesPage {
       solicitud.estado === 'recibida'
     ).length;
   }
+
+
+  cancelarSolicitud(solicitud: Solicitud) {
+
+    // Solo podemos cancelar nuestras solicitudes pendientes
+    if (solicitud.bandeja !== 'enviadas' ||
+      solicitud.estado !== 'pendiente') {
+      return;
+    }
+
+    const idUsuario = sessionStorage.getItem('idUsuario');
+    const token = sessionStorage.getItem('token');
+
+    if (!idUsuario || !token) {
+      alert('Debes iniciar sesión');
+      return;
+    }
+
+    this.http.patch(
+      `/api/v1/solicitudes/${solicitud.idSolicitud}/estado`,
+      { estado: 'Cancelada' },
+      {
+        params: { idUsuario },
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    ).subscribe({
+      next: () => {
+        solicitud.estado = 'cancelada';
+        this.cd.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error al cancelar:', error);
+        alert('No se ha podido cancelar la solicitud');
+      }
+    });
+  }
+
 
 }

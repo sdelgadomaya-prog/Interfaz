@@ -1,65 +1,175 @@
-<ion-content class="solicitud">
+
+
+<ion-content
+  class="solicitud"
+  [class.vista-prestamo]="tipo === 'prestamo' && !enviado">
+
+
   <div class="contenido">
-    <a class="volver" [routerLink]="['/detalle', id]"> &#8592; </a>
+
+    <!-- VOLVER AL DETALLE -->
+    <a class="volver" [routerLink]="['/detalle', id]">
+      &#8592;
+    </a>
 
     @if (!enviado) {
+
+      <!-- SOLICITUD DE INTERCAMBIO -->
       @if (tipo === 'intercambio') {
+
         <h2>Elige la ropa del intercambio...</h2>
         <h3>MI CLOSET</h3>
 
         <div class="prendas">
-          @for (prenda of prendas; track prenda.id) {
-            <div class="tarjeta"
-                 [class.elegida]="prendaSeleccionada === prenda.id"
-                 (click)="elegirPrenda(prenda.id)">
 
-              <img [src]="prenda.imagen"
-                   [alt]="prenda.nombre">
+          @for (prenda of prendas; track prenda.id) {
+
+            <div
+              class="tarjeta"
+              [class.elegida]="prendaSeleccionada === prenda.id"
+              (click)="elegirPrenda(prenda.id)">
+
+              <img
+                [src]="prenda.imagen"
+                [alt]="prenda.nombre">
 
               <p>{{ prenda.nombre }}</p>
-              <strong>TALLA {{ prenda.talla }}</strong>
+
+              <strong>
+                TALLA {{ prenda.talla }}
+              </strong>
+
             </div>
+
           }
+
         </div>
 
-        <button class="boton"
-                [disabled]="prendaSeleccionada === 0"
-                (click)="confirmar()">
+        <button
+          class="boton"
+          [disabled]="prendaSeleccionada === 0"
+          (click)="confirmar()">
+
           Confirmar intercambio
+
         </button>
 
       } @else {
-        <h2>Solicitar préstamo</h2>
 
-        <p class="aviso">
-          ¿Quieres enviar una solicitud de préstamo
-          para esta prenda?
-        </p>
+        <!-- SOLICITUD DE PRÉSTAMO -->
+        <div class="bloque-prestamo">
 
-        <button class="boton" (click)="confirmar()">
-          Confirmar préstamo
-        </button>
+
+      <h2>Solicitar préstamo</h2>
+
+
+      <p class="texto-prestamo">
+            Selecciona cuándo quieres recibir la prenda
+            y cuándo la devolverás.
+          </p>
+
+          <!-- TARJETA DE FECHAS -->
+          <div class="tarjeta-fechas">
+
+            <div class="cabecera-fechas">
+
+              <div class="icono-fechas">
+                📅
+              </div>
+
+              <div>
+                <h3>Fechas del préstamo</h3>
+
+                <p>
+                  Elige el periodo que necesitas
+                </p>
+              </div>
+
+            </div>
+
+            <!-- FECHA DE INICIO -->
+            <div class="campo-fecha">
+
+              <label for="inicio">
+                Fecha de inicio
+              </label>
+
+              <input
+                id="inicio"
+                type="date"
+                [value]="fechaInicio"
+                (change)="fechaInicio = $any($event.target).value">
+
+            </div>
+
+            <!-- FECHA DE DEVOLUCIÓN -->
+            <div class="campo-fecha">
+
+              <label for="fin">
+                Fecha de devolución
+              </label>
+
+              <input
+                id="fin"
+                type="date"
+                [value]="fechaFin"
+                (change)="fechaFin = $any($event.target).value">
+
+            </div>
+
+            <!-- INFORMACIÓN -->
+            <p class="informacion-fechas">
+              Duración máxima del préstamo: 30 días.
+            </p>
+
+          </div>
+
+          <!-- CONFIRMAR PRÉSTAMO -->
+          <button
+            type="button"
+            class="boton-confirmar-prestamo"
+            [disabled]="!fechaInicio || !fechaFin || fechaFin <= fechaInicio"
+            (click)="confirmar()">
+
+            Confirmar préstamo
+
+          </button>
+
+        </div>
 
       }
 
     } @else {
+
+      <!-- SOLICITUD ENVIADA -->
       <div class="confirmacion">
 
         <h2>
           {{ tipo === 'intercambio'
-          ? 'INTERCAMBIO' : 'PRÉSTAMO' }}
+          ? 'INTERCAMBIO'
+          : 'PRÉSTAMO' }}
         </h2>
 
         <div class="correcto">
           &#10003;
         </div>
 
-        <p>¡Solicitud enviada correctamente!</p>
+        <p>
+          ¡Solicitud enviada correctamente!
+        </p>
 
-        <button class="boton" routerLink="/principal">
+        <button
+          class="boton"
+          routerLink="/principal">
+
           Continuar
+
         </button>
+
       </div>
+
     }
+
   </div>
+
 </ion-content>

@@ -131,6 +131,39 @@
             </div>
           }
 
+
+          @if (
+            solicitud.bandeja === 'recibidas' &&
+            solicitud.estado === 'curso' &&
+            solicitud.tipo === 'Préstamo'
+            ) {
+            <div class="acciones-solicitud">
+              <button
+                type="button"
+                class="aceptar-solicitud"
+                (click)="finalizarSolicitud(solicitud)">
+                Finalizar préstamo
+              </button>
+            </div>
+          }
+
+
+
+          @if (
+            solicitud.bandeja === 'enviadas' &&
+            solicitud.estado === 'pendiente'
+            ) {
+            <div class="acciones-solicitud">
+              <button
+                type="button"
+                class="rechazar-solicitud"
+                (click)="cancelarSolicitud(solicitud)">
+                Cancelar solicitud
+              </button>
+            </div>
+          }
+
+
           <a
             class="ver-conversacion"
             [routerLink]="['/conversacion', solicitud.idUsuario]">

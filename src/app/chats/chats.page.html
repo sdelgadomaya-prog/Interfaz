@@ -7,9 +7,11 @@
 
     <div class="lista">
       @for (usuario of usuarios; track usuario.id) {
+
         <a
           class="chat"
           [routerLink]="['/conversacion', usuario.id]">
+
         <img
             [src]="usuario.foto"
             [alt]="usuario.nombre">

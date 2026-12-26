@@ -148,6 +148,7 @@ export class ConversacionPage {
 
   };
 
+
   constructor() {
     addIcons({
       arrowBackOutline,
@@ -161,14 +162,14 @@ export class ConversacionPage {
       starOutline
     });
 
-    //detectar el usuario de la URL
+    // Detectar el usuario de la URL
     this.ruta.paramMap.subscribe(parametros => {
       const id = parametros.get('id') || '1';
       this.cargarConversacion(id);
     });
   }
 
-//al entrar en el chat
+// Al entrar en el chat
   ionViewWillEnter() {
     this.cargarMensajes();
     this.cargarEstado();
@@ -177,7 +178,7 @@ export class ConversacionPage {
       localStorage.getItem('resena-enviada-' + this.id) === 'true';
   }
 
-//cargar los datos del usuario
+// Cargar los datos del usuario
   cargarConversacion(id: string) {
 
     if (!this.usuarios[id]) {
@@ -198,9 +199,12 @@ export class ConversacionPage {
 
     this.confirmarFinalizacion = false;
     this.confirmarCancelacion = false;
+
     this.resenaEnviada =
       localStorage.getItem('resena-enviada-' + this.id) === 'true';
   }
+
+
 
 
   //cambiar la foto si no se encuentra

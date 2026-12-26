@@ -130,3 +130,185 @@ h3 {
   font-weight: bold;
   margin-bottom: 65px;
 }
+
+  /* DISEÑO NUEVO DEL PRÉSTAMO */
+
+  ion-content.solicitud.vista-prestamo {
+    --background: #f6f2eb;
+
+    .contenido {
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      min-height: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 50px;
+      box-sizing: border-box;
+    }
+
+    .bloque-prestamo {
+      width: 100%;
+      max-width: 440px;
+      margin: 30px auto 0;
+      padding: 0;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    .bloque-prestamo h2 {
+      color: #30251e;
+      font-size: 26px;
+      font-weight: 700;
+      text-align: left;
+      margin: 0 0 12px;
+    }
+
+    .texto-prestamo {
+      color: #73675f;
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0 0 24px;
+      text-align: left;
+    }
+
+    /* TARJETA BLANCA */
+
+    .tarjeta-fechas {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-sizing: border-box;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .cabecera-fechas {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      text-align: left;
+
+      .icono-fechas {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 52px;
+        height: 52px;
+        background: #fff0e8;
+        border-radius: 13px;
+        font-size: 24px;
+      }
+
+      h3 {
+        color: #30251e;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+        text-align: left;
+      }
+
+      p {
+        color: #8d8078;
+        font-size: 12px;
+        margin: 6px 0 0;
+        text-align: left;
+      }
+    }
+
+    /* CALENDARIOS */
+
+    .campo-fecha {
+      margin-bottom: 22px;
+      text-align: left;
+
+      label {
+        display: block;
+        color: #4e433b;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        text-align: left;
+      }
+
+      input[type="date"] {
+        display: block;
+        width: 100%;
+        height: 54px;
+        min-width: 0;
+        padding: 12px 14px;
+        box-sizing: border-box;
+        background: #ffffff;
+        color: #30251e;
+        border: 1px solid #ded5cc;
+        border-radius: 12px;
+        font-size: 15px;
+        font-family: inherit;
+        color-scheme: light;
+
+        &:focus {
+          outline: none;
+          border-color: #f25726;
+          box-shadow: 0 0 0 3px rgba(242, 87, 38, 0.12);
+        }
+
+        &::-webkit-calendar-picker-indicator {
+          cursor: pointer;
+        }
+      }
+    }
+
+    /* AVISO */
+
+    .informacion-fechas {
+      background: #fff7f2;
+      color: #7b6e65;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 0;
+      text-align: left;
+    }
+
+    /* BOTÓN NARANJA */
+
+    .boton-confirmar-prestamo {
+      display: block;
+      width: 100%;
+      padding: 17px;
+      background: #f25726;
+      color: white;
+      border: none;
+      border-radius: 13px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+
+      &:disabled {
+        background: #f5ad95;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    ion-content.solicitud.vista-prestamo {
+      .contenido {
+        padding: 20px 16px 40px;
+      }
+
+      .bloque-prestamo h2 {
+        font-size: 24px;
+      }
+
+      .tarjeta-fechas {
+        padding: 18px;
+      }
+    }
+  }
+
+

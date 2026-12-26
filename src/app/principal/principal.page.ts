@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { IonContent, IonIcon } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
+import { PrendaService } from '../servicios/prenda-service';
 import { addIcons } from 'ionicons';
 
 import {
@@ -24,6 +25,18 @@ interface Aviso {
   icono: string;
 }
 
+
+interface PrendaTarjeta {
+  id: number;
+  nombre: string;
+  tipo: string;
+  talla: string;
+  categoria: string;
+  ciudad: string;
+  imagen: string;
+}
+
+
 @Component({
   selector: 'app-principal',
   templateUrl: './principal.page.html',
@@ -32,14 +45,69 @@ interface Aviso {
   imports: [IonContent, IonIcon, RouterLink]
 })
 export class PrincipalPage {
+  private prendaService = inject(PrendaService);
+  private cd = inject(ChangeDetectorRef);
+
+  // Consultar las prendas del backend
+
+  cargarPrendas() {
+
+    this.prendaService.consultarPrendas().subscribe({
+
+      next: (datos) => {
+
+
+        this.prendas = datos.content
+          .filter(prenda => prenda.idFoto !== null)
+          .map(prenda => ({
+
+
+            id: prenda.idPrenda,
+          nombre: prenda.titulo,
+          talla: prenda.talla,
+          categoria: prenda.categoria,
+          ciudad: prenda.ciudad || '',
+
+          tipo: prenda.permitePrestamo && prenda.permiteIntercambio
+            ? 'Préstamo e intercambio'
+            : prenda.permitePrestamo
+              ? 'Préstamo'
+              : 'Intercambio',
+
+          imagen: prenda.idFoto
+            ? '/api/v1/fotos/' + prenda.idFoto
+            : ''
+
+        }));
+
+        this.cd.detectChanges();
+      },
+
+      error: () => {
+        console.log('No se han podido cargar las prendas');
+      }
+
+    });
+  }
+
+
+  ocultarPrenda(id: number) {
+    this.prendas = this.prendas.filter(prenda => prenda.id !== id);
+  }
+
+
 
   categorias = [
     'Todo',
-    'Casual',
-    'Formal',
-    'Vintage',
-    'Sport'
+    'Camisetas',
+    'Pantalones',
+    'Chaquetas',
+    'Vestidos',
+    'Zapatos',
+    'Accesorios',
+    'Sudaderas'
   ];
+
 
   tallas = ['S', 'L', 'M'];
   ciudades = ['Sevilla', 'Jaén', 'Cádiz', 'Málaga'];
@@ -74,53 +142,9 @@ export class PrincipalPage {
     }
   ];
 
-  prendas = [
-    {
-      id: 1,
-      nombre: 'Pantalón vaquero / Jeans',
-      tipo: 'Préstamo',
-      talla: 'S',
-      categoria: 'Casual',
-      ciudad: 'Málaga',
-      imagen: 'assets/icon/pantalon-vaquero.jpg'
-    },
-    {
-      id: 2,
-      nombre: 'Gabardina clásica',
-      tipo: 'Préstamo',
-      talla: 'L',
-      categoria: 'Formal',
-      ciudad: 'Sevilla',
-      imagen: 'assets/icon/gabardina.jpg'
-    },
-    {
-      id: 3,
-      nombre: 'Chaqueta Vaquera',
-      tipo: 'Préstamo',
-      talla: 'M',
-      categoria: 'Vintage',
-      ciudad: 'Cádiz',
-      imagen: 'assets/icon/chaqueta.jpg'
-    },
-    {
-      id: 4,
-      nombre: 'Sudadera azul marino',
-      tipo: 'Préstamo',
-      talla: 'L',
-      categoria: 'Sport',
-      ciudad: 'Jaén',
-      imagen: 'assets/icon/sudadera.jpg'
-    },
-    {
-      id: 5,
-      nombre: 'Pulsera Hombre',
-      tipo: 'Préstamo',
-      talla: 'S',
-      categoria: 'Accesorios',
-      ciudad: 'Sevilla',
-      imagen: 'assets/icon/pulsera.jpg'
-    }
-  ];
+
+  prendas: PrendaTarjeta[] = [];
+
 
   favoritos: number[] = [];
   mostrarNotificaciones = false;
@@ -146,6 +170,7 @@ export class PrincipalPage {
   ionViewWillEnter() {
     this.cargarAvisos();
     this.cargarFavoritos();
+    this.cargarPrendas();
   }
 
   cargarFavoritos() {

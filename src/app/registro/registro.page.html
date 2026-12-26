@@ -1,38 +1,203 @@
+
 <ion-content class="registro">
+
   <div class="contenido">
+
     <div class="logo">
-      <img src="assets/icon/logo.png" alt="Descubre">
+      <img src="assets/icon/logo.png" alt="SwapCloset">
     </div>
 
-    <div class="formulario">
-      <label>Nombre</label>
-      <input type="text" placeholder="Escribe un mensaje...">
+    @if (!registrado) {
 
-      <label>Apellidos</label>
-      <input type="text" placeholder="Escribe un mensaje...">
-
-      <label>Correo Electrónico</label>
-      <input type="email" placeholder="Escribe un mensaje...">
-
-      <label>Contraseña</label>
-      <input type="password" placeholder="Escribe un mensaje...">
-
-      <label>Repite contraseña</label>
-      <input type="password" placeholder="Escribe un mensaje...">
-
-
-      <div class="condiciones" routerLink="/politica">
-      <input type="checkbox">
-
-        <p> Acepto los Términos y Condiciones de Uso y la Política de Privacidad. Al registrarte,
-          confirmas que eres mayor de edad y aceptas el uso responsable de las prendas prestadas.
-        </p>
+      <div class="titulo">
+        <h1>Crear cuenta</h1>
+        <p>Únete a SwapCloset y descubre una nueva forma de compartir ropa.</p>
       </div>
 
-      <button class="boton" routerLink="/principal">
-        Iniciar Sesión
-      </button>
-    </div>
-  </div>
-</ion-content>
+      <form class="formulario" (ngSubmit)="registrar()">
 
+        <div class="campo">
+          <label>Nombre de usuario *</label>
+          <input
+            type="text"
+            name="username"
+            [(ngModel)]="username"
+            placeholder="Ej. Saul Delgado Maya"
+            required>
+        </div>
+
+        <div class="fila">
+          <div class="campo">
+            <label>Nombre *</label>
+            <input
+              type="text"
+              name="nombre"
+              [(ngModel)]="nombre"
+              placeholder="Nombre"
+              required>
+          </div>
+
+          <div class="campo">
+            <label>Primer apellido *</label>
+            <input
+              type="text"
+              name="apellido1"
+              [(ngModel)]="apellido1"
+              placeholder="Apellido"
+              required>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Segundo apellido</label>
+          <input
+            type="text"
+            name="apellido2"
+            [(ngModel)]="apellido2"
+            placeholder="Segundo apellido">
+        </div>
+
+        <div class="campo">
+          <label>Correo electrónico *</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="ejemplo@correo.com"
+            required>
+        </div>
+
+        <div class="campo">
+          <label>Fecha de nacimiento *</label>
+
+          <input
+            type="date"
+            name="fechaNacimiento"
+            [(ngModel)]="fechaNacimiento"
+            [max]="fechaMaxima"
+            required>
+
+          <small class="ayuda-edad">
+            Debes tener al menos 16 años para registrarte.
+          </small>
+        </div>
+
+        <div class="campo">
+          <label>Contraseña *</label>
+          <input
+            type="password"
+            name="contrasena"
+            [(ngModel)]="contrasena"
+            placeholder="Introduce tu contraseña"
+            required>
+        </div>
+
+        <div class="campo">
+          <label>Repite la contraseña *</label>
+          <input
+            type="password"
+            name="confirmPassword"
+            [(ngModel)]="confirmPassword"
+            placeholder="Confirma tu contraseña"
+            required>
+        </div>
+
+        <div class="bloque-estilos">
+
+          <div class="titulo-estilos">
+            <h3>¿Qué estilos te representan?</h3>
+            <p>Selecciona entre 1 y 5 estilos.</p>
+          </div>
+
+          @if (cargandoEstilos) {
+            <p class="mensaje-estilos">Cargando estilos...</p>
+          } @else {
+
+            <div class="lista-estilos">
+
+              @for (estilo of estilos; track estilo.idEstilo) {
+
+                <label class="estilo">
+
+                  <input
+                    type="checkbox"
+                    [value]="estilo.idEstilo"
+                    (change)="cambiarEstilo(estilo.idEstilo, $event)">
+
+                  <span>{{ estilo.nombre }}</span>
+
+                </label>
+
+              }
+
+            </div>
+
+            <p class="contador-estilos">
+              {{ idsEstilos.length }} de 5 estilos seleccionados
+            </p>
+
+          }
+
+        </div>
+
+        <label class="condiciones">
+
+          <input
+            type="checkbox"
+            name="aceptaCondiciones"
+            [(ngModel)]="aceptaCondiciones">
+
+          <span>
+            Acepto los Términos y Condiciones de Uso y la
+            Política de Privacidad. Confirmo que cumplo
+            la edad mínima requerida para registrarme.
+          </span>
+
+        </label>
+
+        @if (error) {
+          <p class="mensaje-error">{{ error }}</p>
+        }
+
+        <button
+          class="boton"
+          type="submit"
+          [disabled]="registrando || cargandoEstilos">
+
+          {{ registrando ? 'Creando cuenta...' : 'Crear cuenta' }}
+
+        </button>
+
+        <div class="iniciar-sesion">
+          ¿Ya tienes una cuenta?
+          <a [routerLink]="['/home']">
+            Iniciar sesión
+          </a>
+        </div>
+
+      </form>
+
+    } @else {
+
+      <div class="confirmacion">
+
+        <div class="icono-correcto">✓</div>
+
+        <h2>¡Cuenta creada!</h2>
+
+        <p>
+          Tu registro se ha completado correctamente.
+          Ya puedes iniciar sesión en SwapCloset.
+        </p>
+
+        <a routerLink="/home" class="boton">
+          Iniciar sesión
+        </a>
+
+      </div>
+
+    }
+
+  </div>
+
+</ion-content>

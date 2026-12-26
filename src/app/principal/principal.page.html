@@ -140,7 +140,7 @@
                 <span>{{ estilo }}</span>
               }
             </div>
-+
+
             <a
               class="boton-ver-perfil"
               [routerLink]="['/usuario', usuario.id]">
@@ -172,9 +172,12 @@
             class="tarjeta"
             [routerLink]="['/detalle', prenda.id]">
 
+
             <img
               [src]="prenda.imagen"
-              [alt]="prenda.nombre">
+              [alt]="prenda.nombre"
+              (error)="ocultarPrenda(prenda.id)">
+
 
             <!-- CORAZON DE FAVORITOS -->
             <button

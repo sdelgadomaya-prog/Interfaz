@@ -42,8 +42,14 @@
                [class.elegida]="prendaElegida === prenda.id"
                (click)="elegirPrenda(prenda.id)">
 
-            <img [src]="prenda.imagen"
-                 [alt]="prenda.nombre">
+
+            @if (prenda.imagen) {
+              <img [src]="prenda.imagen"
+                   [alt]="prenda.nombre">
+            } @else {
+              <p>Sin fotografía</p>
+            }
+
 
             <p>{{ prenda.nombre }}</p>
             <strong>TALLA {{ prenda.talla }}</strong>
@@ -62,7 +68,7 @@
       <h4>Elige foto:</h4>
       <label class="zona-foto">
         <input type="file"
-               accept="image/*"
+               accept="image/jpeg,image/png,image/webp"
                (change)="seleccionarFoto($event)">
         @if (foto) {
           <img [src]="foto" alt="Foto de la prenda">
@@ -71,35 +77,50 @@
           <span>Sube desde galería</span>
         }
       </label>
+
       <button class="continuar"
-              (click)="paso = 'datos'">
+              (click)="paso = 'datos'"
+              [disabled]="!archivoFoto">
         Continuar
       </button>
+
     }
 
     @if (paso === 'datos') {
       <div class="formulario">
+
         <label>Nombre:</label>
         <input type="text" [(ngModel)]="nombre">
+
+        <label>Marca:</label>
+        <input type="text" [(ngModel)]="marca">
+
         <label>Talla:</label>
         <input type="text" [(ngModel)]="talla">
+
+
         <label>Categoría:</label>
         <select [(ngModel)]="categoria">
           <option value="">Selecciona categoría</option>
-          <option>Casual</option>
-          <option>Formal</option>
-          <option>Vintage</option>
-          <option>Sport</option>
-          <option>Accesorios</option>
+          <option value="1">Camisetas</option>
+          <option value="2">Pantalones</option>
+          <option value="3">Chaquetas</option>
+          <option value="4">Vestidos</option>
+          <option value="5">Zapatos</option>
+          <option value="6">Accesorios</option>
+          <option value="7">Sudaderas</option>
         </select>
+
+
         <label>Estado:</label>
         <select [(ngModel)]="estado">
           <option value="">Selecciona estado</option>
           <option>Nuevo</option>
           <option>Excelente</option>
           <option>Bueno</option>
-          <option>Usado</option>
+          <option>Regular</option>
         </select>
+
         <label>Intercambio o Préstamo:</label>
         <select [(ngModel)]="tipo">
           <option value="">Selecciona una opción</option>
@@ -107,12 +128,13 @@
           <option>Préstamo</option>
           <option>Ambos</option>
         </select>
+
         <label>Descripción:</label>
         <textarea [(ngModel)]="descripcion"></textarea>
 
         <button class="continuar"
-                (click)="confirmar()">
-          Continuar
+                (click)="guardar()">
+          Guardar cambios
         </button>
       </div>
     }
