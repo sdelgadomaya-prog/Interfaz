@@ -132,20 +132,25 @@
           }
 
 
+
           @if (
             solicitud.bandeja === 'recibidas' &&
-            solicitud.estado === 'curso' &&
-            solicitud.tipo === 'Préstamo'
+            solicitud.estado === 'curso'
             ) {
             <div class="acciones-solicitud">
               <button
                 type="button"
                 class="aceptar-solicitud"
                 (click)="finalizarSolicitud(solicitud)">
-                Finalizar préstamo
+
+                {{ solicitud.tipo === 'Intercambio'
+                ? 'Finalizar intercambio'
+                : 'Finalizar préstamo' }}
+
               </button>
             </div>
           }
+
 
 
 
@@ -166,7 +171,8 @@
 
           <a
             class="ver-conversacion"
-            [routerLink]="['/conversacion', solicitud.idUsuario]">
+            [routerLink]="['/conversacion', solicitud.idSolicitud]"
+            [queryParams]="{ nombre: solicitud.nombre }">
             <ion-icon name="chatbubble-outline"></ion-icon> Ver conversación
           </a>
         </article>

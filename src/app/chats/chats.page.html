@@ -6,11 +6,14 @@
     </div>
 
     <div class="lista">
-      @for (usuario of usuarios; track usuario.id) {
+
+      @for (usuario of chatsConMensajes; track usuario.id) {
+
 
         <a
           class="chat"
-          [routerLink]="['/conversacion', usuario.id]">
+          [routerLink]="['/conversacion', usuario.id]"
+          [queryParams]="{ nombre: usuario.nombre }">
 
         <img
             [src]="usuario.foto"

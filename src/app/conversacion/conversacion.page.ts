@@ -1,4 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { forkJoin } from 'rxjs';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import {
   ActivatedRoute,
@@ -50,9 +52,14 @@ interface DatosChat {
   imports: [IonContent, IonIcon, RouterLink, FormsModule]
 })
 export class ConversacionPage {
-
+  esPropietario = false;
+  esSolicitante = false;
   private ruta = inject(ActivatedRoute);
   private router = inject(Router);
+
+  private http = inject(HttpClient);
+  private cd = inject(ChangeDetectorRef);
+
 
   id = '1';
   nombre = 'Álvaro G.';
@@ -170,39 +177,57 @@ export class ConversacionPage {
   }
 
 // Al entrar en el chat
+
+
   ionViewWillEnter() {
-    this.cargarMensajes();
-    this.cargarEstado();
 
-    this.resenaEnviada =
-      localStorage.getItem('resena-enviada-' + this.id) === 'true';
-  }
+    const idSolicitud =
+      this.ruta.snapshot.paramMap.get('id');
 
-// Cargar los datos del usuario
-  cargarConversacion(id: string) {
-
-    if (!this.usuarios[id]) {
-      this.router.navigateByUrl('/chats');
+    if (!idSolicitud) {
+      this.router.navigateByUrl('/mis-solicitudes');
       return;
     }
 
+    this.cargarConversacion(idSolicitud);
+    this.cargarMensajes();
+
+    this.cargarEstado();
+
+    const idUsuario = sessionStorage.getItem('idUsuario');
+
+    this.resenaEnviada =
+      localStorage.getItem(
+        'resena-enviada-' + idUsuario + '-' + this.id
+      ) === 'true';
+
+  }
+
+
+
+// Cargar los datos del usuario
+
+  cargarConversacion(id: string) {
+
+    // El ID ahora es el número de la solicitud
     this.id = id;
 
-    const usuario = this.usuarios[id];
+    // Datos provisionales hasta consultar Spring Boot
+    this.nombre =
+      this.ruta.snapshot.queryParamMap.get('nombre')
+      || 'Usuario de SwapCloset';
 
-    this.nombre = usuario.nombre;
-    this.imagen = usuario.foto;
-    this.tipoOperacion = usuario.tipo;
+    this.imagen = 'assets/icon/logo.png';
 
-    this.cargarMensajes();
-    this.cargarEstado();
+    // No mostramos los estados antiguos de prueba
+    this.estado = 'ninguno';
+    this.mensajes = [];
 
     this.confirmarFinalizacion = false;
     this.confirmarCancelacion = false;
-
-    this.resenaEnviada =
-      localStorage.getItem('resena-enviada-' + this.id) === 'true';
+    this.resenaEnviada = false;
   }
+
 
 
 
@@ -220,75 +245,192 @@ export class ConversacionPage {
   }
 
   //cargar mensajes guardados
+
   cargarMensajes() {
-    const clave = 'swapcloset-chat-v4-' + this.id;
-    const datos = localStorage.getItem(clave);
 
-    if (datos) {
-      try {
-        const guardados = JSON.parse(datos);
+    const idUsuario = sessionStorage.getItem('idUsuario');
+    const idPerfil = Number(sessionStorage.getItem('idPerfil'));
+    const token = sessionStorage.getItem('token');
 
-        if (Array.isArray(guardados)) {
-          this.mensajes = guardados;
-          return;
-        }
-      } catch (error) {
-        console.error('Error al cargar mensajes:', error);
-      }
-    }
-    this.mensajes = this.usuarios[this.id].mensajes.map(
-      mensaje => ({ ...mensaje })
-    );
-  }
-
-  //enviar un mensaje
-  enviarMensaje() {
-    const texto = this.mensaje.trim();
-    if (!texto) {
+    if (!idUsuario || !idPerfil || !token) {
       return;
     }
-    this.mensajes.push({
-      texto: texto,
-      mio: true
-    });
 
-    localStorage.setItem(
-      'swapcloset-chat-v4-' + this.id,
-      JSON.stringify(this.mensajes)
-    );
-    this.mensaje = '';
+    this.http.get<any>(
+      `/api/v1/solicitudes/${this.id}/mensajes`,
+      {
+        params: {
+          idUsuario: idUsuario,
+          page: '0',
+          size: '100'
+        },
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    ).subscribe({
+
+      next: (respuesta) => {
+
+
+        this.mensajes = respuesta.content
+          .sort((a: any, b: any) => a.idMensaje - b.idMensaje)
+          .map((m: any) => ({
+            texto: m.contenido,
+            mio: Number(m.idPerfilRemitente) === idPerfil
+          }));
+
+
+        this.cd.detectChanges();
+      },
+
+      error: (error) => {
+        console.error('Error al cargar mensajes:', error);
+      }
+
+    });
   }
+
+
+  //enviar un mensaje
+
+  enviarMensaje() {
+
+    const texto = this.mensaje.trim();
+    const idUsuario = sessionStorage.getItem('idUsuario');
+    const token = sessionStorage.getItem('token');
+
+    if (!texto || !idUsuario || !token) {
+      return;
+    }
+
+    this.http.post(
+      `/api/v1/solicitudes/${this.id}/mensajes`,
+      {
+        contenido: texto
+      },
+      {
+        params: {
+          idUsuario: idUsuario
+        },
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    ).subscribe({
+
+      next: () => {
+
+        // Vaciar el cuadro de texto
+        this.mensaje = '';
+
+        // Volver a consultar los mensajes reales
+        this.cargarMensajes();
+      },
+
+      error: (error) => {
+        console.error('Error al enviar mensaje:', error);
+        alert('No se ha podido enviar el mensaje.');
+      }
+
+    });
+  }
+
 
   // Cargar estado guardado
+
   cargarEstado() {
 
-    const guardado = localStorage.getItem(
-      this.claveEstado + this.id
-    );
+    const idUsuario = sessionStorage.getItem('idUsuario');
+    const token = sessionStorage.getItem('token');
 
-    const validos: Estado[] = [
-      'pendiente',
-      'recibida',
-      'curso',
-      'rechazada',
-      'cancelada',
-      'finalizada',
-      'ninguno'
-    ];
-
-    if (guardado && validos.includes(guardado as Estado)) {
-      this.estado = guardado as Estado;
-    } else {
-      this.estado = this.usuarios[this.id].estado;
+    if (!idUsuario || !token) {
+      return;
     }
 
-    if (this.estado === 'finalizada') {
-      localStorage.setItem(
-        'operacion-finalizada-' + this.id,
-        'true'
-      );
-    }
+    this.estado = 'ninguno';
+    this.esPropietario = false;
+    this.esSolicitante = false;
+
+    const headers = {
+      Authorization: `Bearer ${token}`
+    };
+
+    forkJoin({
+      recibidas: this.http.get<any[]>('/api/v1/solicitudes', {
+        params: { idUsuario, bandeja: 'recibidas' },
+        headers
+      }),
+
+      enviadas: this.http.get<any[]>('/api/v1/solicitudes', {
+        params: { idUsuario, bandeja: 'enviadas' },
+        headers
+      })
+    }).subscribe({
+
+      next: ({ recibidas, enviadas }) => {
+
+        const recibida = recibidas.find(
+          s => Number(s.idSolicitud) === Number(this.id)
+        );
+
+        const enviada = enviadas.find(
+          s => Number(s.idSolicitud) === Number(this.id)
+        );
+
+        const solicitud = recibida || enviada;
+
+        if (!solicitud) {
+          this.cd.detectChanges();
+          return;
+        }
+
+        this.esPropietario = !!recibida;
+        this.esSolicitante = !!enviada;
+
+        this.tipoOperacion =
+          solicitud.tipoSolicitud === 'Intercambio'
+            ? 'intercambio'
+            : 'prestamo';
+
+        switch (solicitud.estado) {
+
+          case 'Pendiente':
+            this.estado = this.esPropietario
+              ? 'recibida'
+              : 'pendiente';
+            break;
+
+          case 'Aceptada':
+          case 'Retrasada':
+            this.estado = 'curso';
+            break;
+
+          case 'Rechazada':
+            this.estado = 'rechazada';
+            break;
+
+          case 'Cancelada':
+            this.estado = 'cancelada';
+            break;
+
+          case 'Finalizada':
+            this.estado = 'finalizada';
+            break;
+
+          default:
+            this.estado = 'ninguno';
+        }
+
+        this.cd.detectChanges();
+      },
+
+      error: (error) => {
+        console.error('Error al consultar el estado:', error);
+      }
+    });
   }
+
 
   //guardar el estado
   guardarEstado() {
@@ -331,22 +473,74 @@ export class ConversacionPage {
   }
 
   //aceptar solicitud
-  aceptarSolicitud() {
-    if (this.estado !== 'recibida') {
+
+
+  cambiarEstadoSolicitud(
+    nuevoEstado: 'Aceptada' | 'Rechazada' | 'Cancelada' | 'Finalizada'
+  ) {
+
+    // Comprobar si el usuario puede hacer esta acción
+    if (nuevoEstado === 'Aceptada' || nuevoEstado === 'Rechazada') {
+      if (!this.esPropietario || this.estado !== 'recibida') {
+        return;
+      }
+    }
+
+    if (nuevoEstado === 'Cancelada') {
+      if (!this.esSolicitante || this.estado !== 'pendiente') {
+        return;
+      }
+    }
+
+    if (nuevoEstado === 'Finalizada') {
+      if (!this.esPropietario || this.estado !== 'curso') {
+        return;
+      }
+    }
+
+    const idUsuario = sessionStorage.getItem('idUsuario');
+    const token = sessionStorage.getItem('token');
+
+    if (!idUsuario || !token) {
+      alert('Debes iniciar sesión');
       return;
     }
-    this.estado = 'curso';
-    this.guardarEstado();
+
+    this.http.patch(
+      `/api/v1/solicitudes/${this.id}/estado`,
+      { estado: nuevoEstado },
+      {
+        params: { idUsuario },
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    ).subscribe({
+
+      next: () => {
+        this.confirmarFinalizacion = false;
+        this.confirmarCancelacion = false;
+
+        // Recuperar el estado actualizado de PostgreSQL
+        this.cargarEstado();
+      },
+
+      error: (error) => {
+        console.error('Error al cambiar estado:', error);
+        alert('No se ha podido actualizar la solicitud');
+      }
+    });
   }
 
-  //rechazar solicitud
-  rechazarSolicitud() {
-    if (this.estado !== 'recibida') {
-      return;
-    }
-    this.estado = 'rechazada';
-    this.guardarEstado();
+
+  aceptarSolicitud() {
+    this.cambiarEstadoSolicitud('Aceptada');
   }
+
+  rechazarSolicitud() {
+    this.cambiarEstadoSolicitud('Rechazada');
+  }
+
 
   //preparar finalización
   prepararFinalizacion() {
@@ -359,19 +553,11 @@ export class ConversacionPage {
   }
 
   //finalizar operación
-  finalizarOperacion() {
-    if (this.estado !== 'curso') {
-      return;
-    }
-    this.estado = 'finalizada';
-    this.confirmarFinalizacion = false;
-    this.guardarEstado();
 
-    localStorage.setItem(
-      'operacion-finalizada-' + this.id,
-      'true'
-    );
+  finalizarOperacion() {
+    this.cambiarEstadoSolicitud('Finalizada');
   }
+
 
   //abrir formulario de reseña
   valorarExperiencia() {
@@ -385,12 +571,15 @@ export class ConversacionPage {
   }
 
   //preparar cancelación
+
   prepararCancelacion() {
-    if (this.id !== '1' || this.estado !== 'pendiente') {
+    if (!this.esSolicitante || this.estado !== 'pendiente') {
       return;
     }
+
     this.confirmarCancelacion = true;
   }
+
 
   //cerrar confirmación de cancelación
   cerrarCancelacion() {
@@ -398,12 +587,9 @@ export class ConversacionPage {
   }
 
   //confirmar cancelación
+
   cancelarSolicitud() {
-    if (this.id !== '1' || this.estado !== 'pendiente') {
-      return;
-    }
-    this.estado = 'cancelada';
-    this.guardarEstado();
-    this.confirmarCancelacion = false;
+    this.cambiarEstadoSolicitud('Cancelada');
   }
+
 }

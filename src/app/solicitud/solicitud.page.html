@@ -45,9 +45,45 @@
 
         </div>
 
-        <button
+
+      <!-- FECHAS DEL INTERCAMBIO -->
+      <div class="tarjeta-fechas">
+
+        <h3>Fechas del intercambio</h3>
+
+        <p>Selecciona cuándo quieres realizar el intercambio.</p>
+
+        <div class="campo-fecha">
+          <label for="inicio-intercambio">
+            Fecha de inicio
+          </label>
+
+          <input
+            id="inicio-intercambio"
+            type="date"
+            [value]="fechaInicio"
+            (change)="fechaInicio = $any($event.target).value">
+        </div>
+
+        <div class="campo-fecha">
+          <label for="fin-intercambio">
+            Fecha de fin
+          </label>
+
+          <input
+            id="fin-intercambio"
+            type="date"
+            [value]="fechaFin"
+            (change)="fechaFin = $any($event.target).value">
+        </div>
+
+      </div>
+
+      <button
           class="boton"
-          [disabled]="prendaSeleccionada === 0"
+
+          [disabled]="prendaSeleccionada === 0 || !fechaInicio || !fechaFin || fechaFin <= fechaInicio"
+
           (click)="confirmar()">
 
           Confirmar intercambio

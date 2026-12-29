@@ -9,8 +9,9 @@
       <div class="usuario">
         <img
           class="foto-perfil"
-          src="assets/icon/saul-perfil.jpg"
-          alt="Mi foto de perfil">
+          [src]="foto"
+          (error)="fotoNoEncontrada()"
+          alt="Foto de perfil">
 
         <div class="datos-usuario">
           <h2>{{ nombre }} {{ apellidos }}</h2>
@@ -32,10 +33,27 @@
           EDITAR PERFIL
         </button>
 
+
         <div class="valoracion">
-          <strong>★★★★★ 4,8</strong>
-          <p>24 reseñas</p>
+
+          @if (resenas.length > 0) {
+
+            <strong>★ {{ mediaResenas }} / 5</strong>
+
+            <p>
+              {{ resenas.length }}
+              {{ resenas.length === 1 ? 'reseña' : 'reseñas' }}
+            </p>
+
+          } @else {
+
+            <strong>Sin valoraciones</strong>
+            <p>0 reseñas</p>
+
+          }
+
         </div>
+
       </div>
 
       <div class="configuracion-tema">
@@ -85,38 +103,72 @@
         <p>2 intercambios</p>
       </div>
 
-      <div class="cuadro">
-        <strong>Estilos</strong>
-        <p>Casual, Vintage, Streetwear</p>
-      </div>
 
-      <div class="cuadro">
-        <strong>Selecciona tu talla</strong>
+      <button
+        type="button"
+        class="cuadro editar-estilos"
+        routerLink="/editar-estilos">
+
+        <strong>Mis estilos</strong>
+
+        <p>{{ estilosSeleccionados.join(', ') || 'Selecciona tus estilos' }}</p>
+
+      </button>
+
+
+
+
+      <button
+        type="button"
+        class="cuadro editar-tallas"
+        routerLink="/editar-perfil">
+
+        <strong>Mis tallas</strong>
 
         <div class="tallas">
-          <span>S</span>
-          <span>M</span>
-          <span>L</span>
+          <span>{{ tallaCamiseta || '—' }}</span>
+          <span>{{ tallaPantalon || '—' }}</span>
+          <span>{{ tallaZapatos || '—' }}</span>
         </div>
-      </div>
+
+        <p>Camiseta · Pantalón · Zapatos</p>
+
+      </button>
+
+
     </section>
+
+
 
     <section class="estadisticas">
+
       <div>
-        <strong>12</strong>
-        <span>Intercambios</span>
+        <strong>
+          {{ cargandoEstadisticas || errorEstadisticas
+          ? '—' : solicitudesIntercambio }}
+        </strong>
+        <span>Solicitudes de intercambio</span>
       </div>
 
       <div>
-        <strong>8</strong>
-        <span>Préstamos</span>
+        <strong>
+          {{ cargandoEstadisticas || errorEstadisticas
+          ? '—' : solicitudesPrestamo }}
+        </strong>
+        <span>Solicitudes de préstamo</span>
       </div>
 
       <div>
-        <strong>3</strong>
-        <span>Prendas activas</span>
+        <strong>
+          {{ cargandoMisPrendas || errorMisPrendas
+          ? '—' : misPrendas.length }}
+        </strong>
+        <span>Mis prendas</span>
       </div>
+
     </section>
+
+
 
     <nav class="pestanas">
       <button
@@ -135,122 +187,306 @@
     </nav>
 
     @if (apartado === 'closet') {
-      @if (solicitudesPendientes.length > 0) {
+
+      <!-- SOLICITUDES REALES RECIBIDAS -->
+
+      @if (cargandoSolicitudes) {
+        <p>Cargando solicitudes...</p>
+      }
+
+      @if (errorSolicitudes) {
+        <p>{{ errorSolicitudes }}</p>
+      }
+
+      @if (solicitudesPendientesReales.length > 0) {
 
         <div class="titulo-seccion">
           <h3>Solicitudes recibidas</h3>
-          <span>{{ solicitudesPendientes.length }} pendiente(s)</span>
+          <span>
+      {{ solicitudesPendientesReales.length }} pendiente(s)
+    </span>
         </div>
 
-        @for (solicitud of solicitudesPendientes;
-          track solicitud.id) {
+        @for (solicitud of solicitudesPendientesReales;
+          track solicitud.idSolicitud) {
+
           <article class="solicitud">
+
             <div class="solicitud-datos">
 
-              <img
-                [src]="solicitud.imagen"
-                [alt]="solicitud.nombre">
-
               <div class="solicitud-texto">
-                <span class="etiqueta-pendiente"> Nueva solicitud </span>
-                <h4>{{ solicitud.nombre }}</h4>
+
+          <span class="etiqueta-pendiente">
+            Nueva solicitud
+          </span>
+
+                <h4>
+                  {{ solicitud.nombrePersona || 'Usuario' }}
+                </h4>
 
                 <p>
-                  {{ solicitud.solicitante }} ha solicitado un
-                  {{ nombreOperacion(solicitud.operacion).toLowerCase() }}.
+                  Ha enviado una solicitud de
+                  {{ solicitud.tipoSolicitud.toLowerCase() }}.
                 </p>
+
               </div>
+
             </div>
 
             <div class="botones-respuesta">
+
               <button
                 type="button"
                 class="rechazar"
-                (click)="rechazarSolicitud(solicitud.id)">
+                [disabled]="procesandoSolicitud !== null"
+                (click)="responderSolicitudReal(
+            solicitud.idSolicitud,
+            'Rechazada'
+          )">
                 Rechazar
               </button>
 
               <button
                 type="button"
                 class="aceptar"
-                (click)="aceptarSolicitud(solicitud.id)">
+                [disabled]="procesandoSolicitud !== null"
+                (click)="responderSolicitudReal(
+            solicitud.idSolicitud,
+            'Aceptada'
+          )">
                 Aceptar
               </button>
+
             </div>
+
+          </article>
+
+        }
+
+      }
+
+
+
+
+      <!-- PRÉSTAMOS ACTIVOS -->
+
+      @if (prestamosActivosRecibidos.length > 0) {
+
+        <div class="titulo-seccion">
+          <h3>Préstamos activos</h3>
+          <span>
+      {{ prestamosActivosRecibidos.length }} activo(s)
+    </span>
+        </div>
+
+        @for (solicitud of prestamosActivosRecibidos;
+          track solicitud.idSolicitud) {
+
+          <article class="solicitud">
+
+            <div class="solicitud-datos">
+              <div class="solicitud-texto">
+
+                <h4>{{ solicitud.nombrePersona }}</h4>
+
+                <p>
+                  Préstamo {{ solicitud.estado.toLowerCase() }}
+                </p>
+
+                @if (solicitud.fechaFin) {
+                  <p>
+                    Fecha de devolución:
+                    {{ solicitud.fechaFin }}
+                  </p>
+                }
+
+              </div>
+            </div>
+
+            <div class="botones-respuesta">
+
+              <button
+                type="button"
+                class="aceptar"
+                [disabled]="procesandoSolicitud !== null"
+                (click)="abrirConfirmacionFinalizar(solicitud.idSolicitud)">
+
+                Finalizar préstamo
+
+              </button>
+
+            </div>
+
           </article>
         }
+
       }
+
 
       <div class="titulo-seccion titulo-prendas">
         <h3>Mis prendas</h3>
-        <span>{{ prendas.length }} prendas</span>
+        <span>{{ misPrendas.length }} prendas</span>
       </div>
 
-      <div class="prendas">
-        @for (prenda of prendas; track prenda.id) {
-          <article class="tarjeta">
-            <div class="imagen-prenda">
-              <img
-                [src]="prenda.imagen"
-                [alt]="prenda.nombre">
-            </div>
 
-            <div class="datos-prenda">
-              <h4>{{ prenda.nombre }}</h4>
-              <p class="talla-prenda">
-                Talla {{ prenda.talla }}
-              </p>
-              <p class="tipo-prenda">{{ nombreOperacion(prenda.operacion) }} </p>
+      @if (cargandoMisPrendas) {
+        <p>Cargando tus prendas...</p>
+      } @else if (errorMisPrendas) {
+        <p>{{ errorMisPrendas }}</p>
+      } @else if (misPrendas.length === 0) {
+        <p>Todavía no has publicado ninguna prenda.</p>
+      } @else {
 
-              <div
-                class="estado"
-                [class.pendiente]="colorEstado(prenda) === 'pendiente'"
-                [class.curso]="colorEstado(prenda) === 'curso'"
-                [class.rechazada]="colorEstado(prenda) === 'rechazada'"
-                [class.disponible]="colorEstado(prenda) === 'disponible'">
+        <div class="prendas">
 
-                <span class="punto"></span>
-                {{ textoEstado(prenda) }}
+          @for (prenda of misPrendas; track prenda.idPrenda) {
+
+            <a
+              class="tarjeta"
+              [routerLink]="['/detalle', prenda.idPrenda]">
+
+
+              <div class="imagen-prenda">
+
+                <img
+                  [src]="fotosPrendas[prenda.idPrenda] || 'assets/icon/logo.png'"
+                  [alt]="prenda.titulo">
+
               </div>
 
-              @if (prenda.estado === 'curso') {
-                <p class="fecha">
-                  {{ prenda.fecha
-                  ? 'Hasta ' + prenda.fecha
-                  : 'Fecha por concretar' }}
-                </p>
-              }
 
-              @if (prenda.estado === 'aceptada') {
-                <p class="fecha">
-                  Pendiente de acordar los detalles
+              <div class="datos-prenda">
+
+                <h4>{{ prenda.titulo }}</h4>
+
+                <p class="talla-prenda">
+                  Talla {{ prenda.talla || 'Sin especificar' }}
                 </p>
-              }
-            </div>
-          </article>
-        }
-      </div>
+
+                <p class="tipo-prenda">
+                  @if (prenda.permitePrestamo) {
+                    Préstamo
+                  }
+
+                  @if (prenda.permitePrestamo &&
+                  prenda.permiteIntercambio) {
+                    e intercambio
+                  } @else if (prenda.permiteIntercambio) {
+                    Intercambio
+                  }
+                </p>
+
+                <div
+                  class="estado"
+                  [class.disponible]="prenda.estado === 'DISPONIBLE'"
+                  [class.curso]="prenda.estado === 'RESERVADA' ||
+                            prenda.estado === 'PRESTADA'">
+
+                  <span class="punto"></span>
+                  {{ prenda.estado }}
+                </div>
+
+              </div>
+
+            </a>
+          }
+
+        </div>
+      }
+
     }
 
+
     @if (apartado === 'resenas') {
+
       <div class="titulo-seccion">
         <h3>Reseñas recibidas</h3>
       </div>
 
       <div class="resenas">
-        @for (resena of resenas; track resena.nombre) {
+
+        @for (resena of resenas; track $index) {
+
           <article class="resena">
+
             <div class="resena-cabecera">
+
               <strong>{{ resena.nombre }}</strong>
-              <span>★★★★★</span>
+
+              <span>
+            {{ '★'.repeat(resena.puntuacion) }}
+                {{ '☆'.repeat(5 - resena.puntuacion) }}
+          </span>
+
             </div>
+
             <p>{{ resena.comentario }}</p>
+
           </article>
+
+        } @empty {
+
+          <p>Todavía no has recibido reseñas.</p>
+
         }
+
       </div>
     }
+
   </main>
 </ion-content>
+
+@if (solicitudPorFinalizar !== null) {
+
+  <div class="fondo-aviso">
+
+    <div
+      class="aviso aviso-confirmacion"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-finalizar">
+
+      <div class="icono-confirmacion">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+      </div>
+
+      <h3 id="titulo-finalizar">
+        ¿Finalizar préstamo?
+      </h3>
+
+      <p>
+        Confirma que la prenda ha sido devuelta
+        correctamente.
+      </p>
+
+      <p>
+        Al finalizar, volverá a estar disponible
+        para otros usuarios.
+      </p>
+
+      <div class="acciones-confirmacion">
+
+        <button
+          type="button"
+          class="boton-cancelar"
+          (click)="solicitudPorFinalizar = null">
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="boton-confirmar"
+          (click)="confirmarFinalizacion()">
+          Sí, finalizar
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
 
 @if (avisoDeposito) {
   <div class="fondo-aviso">

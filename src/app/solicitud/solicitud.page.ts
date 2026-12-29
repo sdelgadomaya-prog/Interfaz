@@ -95,29 +95,27 @@ export class SolicitudPage {
       return;
     }
 
-    if (this.tipo === 'prestamo') {
 
-      if (!this.fechaInicio || !this.fechaFin) {
-        alert('Debes seleccionar las fechas del préstamo.');
-        return;
-      }
-
-      if (this.fechaFin <= this.fechaInicio) {
-        alert('La fecha de fin debe ser posterior a la de inicio.');
-        return;
-      }
-
-    } else if (this.tipo === 'intercambio') {
-
-      if (!this.prendaSeleccionada) {
-        alert('Debes seleccionar una prenda para ofrecer.');
-        return;
-      }
-
-    } else {
+    if (this.tipo !== 'prestamo' && this.tipo !== 'intercambio') {
       alert('El tipo de solicitud no es válido.');
       return;
     }
+
+    if (this.tipo === 'intercambio' && !this.prendaSeleccionada) {
+      alert('Debes seleccionar una prenda para ofrecer.');
+      return;
+    }
+
+    if (!this.fechaInicio || !this.fechaFin) {
+      alert('Debes seleccionar las fechas.');
+      return;
+    }
+
+    if (this.fechaFin <= this.fechaInicio) {
+      alert('La fecha de fin debe ser posterior a la de inicio.');
+      return;
+    }
+
 
     const datos = {
       idPrendaSolicitada: idPrenda,
@@ -127,12 +125,10 @@ export class SolicitudPage {
       idPrendaOfrecida: this.tipo === 'intercambio'
         ? this.prendaSeleccionada
         : null,
-      fechaInicio: this.tipo === 'prestamo'
-        ? this.fechaInicio
-        : null,
-      fechaFin: this.tipo === 'prestamo'
-        ? this.fechaFin
-        : null
+
+      fechaInicio: this.fechaInicio,
+      fechaFin: this.fechaFin
+
     };
 
     this.enviando = true;

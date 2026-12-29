@@ -168,13 +168,22 @@ export const routes: Routes = [
   },
 
 
-/*
   {
-    path: 'informes',
+    path: 'editar-estilos',
     loadComponent: () =>
-      import('./informes/informes.page')
-        .then(m => m.InformesPage),
-    canActivate: [soloAdministrador]
+      import('./editar-estilos/editar-estilos.page')
+        .then(m => m.EditarEstilosPage)
   },
-*/
+
+
+
+  /*
+    {
+      path: 'informes',
+      loadComponent: () =>
+        import('./informes/informes.page')
+          .then(m => m.InformesPage),
+      canActivate: [soloAdministrador]
+    },
+  */
 ];

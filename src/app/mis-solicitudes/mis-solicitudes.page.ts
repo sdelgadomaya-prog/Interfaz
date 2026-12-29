@@ -28,6 +28,11 @@ interface Solicitud {
   bandeja: 'enviadas' | 'recibidas';
   estado: EstadoSolicitud;
   descripcion: string;
+
+  idPrenda: number | null;
+  tituloPrenda: string;
+  idFoto: number | null;
+
 }
 
 @Component({
@@ -40,9 +45,11 @@ interface Solicitud {
 export class MisSolicitudesPage {
   private http = inject(HttpClient);
   private cd = inject(ChangeDetectorRef);
+  private fotosCache = new Map<number, string>();
+  private fotosEnCarga = new Set<number>();
 
   // Pestaña y filtro seleccionados
-  bandeja = 'recibidas';
+  bandeja = 'enviadas';
   filtro = 'todas';
 
   private claveEstado = 'swapcloset-estado-v5-';
@@ -119,8 +126,12 @@ export class MisSolicitudesPage {
               ? 'recibida'
               : 'pendiente';
 
-          } else if (estadoOriginal === 'aceptada' ||
-            estadoOriginal === 'curso') {
+
+          } else if (
+            estadoOriginal === 'aceptada' ||
+            estadoOriginal === 'retrasada' ||
+            estadoOriginal === 'curso'
+          ) {
             estado = 'curso';
 
           } else if (estadoOriginal === 'rechazada') {
@@ -142,6 +153,11 @@ export class MisSolicitudesPage {
 
           return {
             idSolicitud: Number(s.idSolicitud),
+
+            idPrenda: s.idPrenda == null ? null : Number(s.idPrenda),
+            tituloPrenda: s.tituloPrenda ?? '',
+            idFoto: s.idFoto == null ? null : Number(s.idFoto),
+
             idUsuario: Number(
               s.idUsuarioOrigen ?? s.idUsuarioSolicitante ?? 0
             ),
@@ -152,14 +168,19 @@ export class MisSolicitudesPage {
             tipo: tipo,
             bandeja: bandejaActual,
             estado: estado,
-            descripcion: tipo === 'Préstamo'
-              ? 'Solicitud de préstamo de una prenda.'
-              : 'Solicitud de intercambio de prendas.'
+
+            descripcion: s.tituloPrenda
+              ? `Solicitud de ${tipo.toLowerCase()} de «${s.tituloPrenda}».`
+              : tipo === 'Préstamo'
+                ? 'Solicitud de préstamo de una prenda.'
+                : 'Solicitud de intercambio de prendas.'
+
           };
 
         });
 
         // Actualizar únicamente la bandeja consultada
+
         this.solicitudes = [
           ...this.solicitudes.filter(
             s => s.bandeja !== bandejaActual
@@ -167,7 +188,11 @@ export class MisSolicitudesPage {
           ...solicitudesNuevas
         ];
 
+// Cargar fotografías reales
+        this.cargarFotosSolicitudes(token);
+
         this.cd.detectChanges();
+
       },
 
       error: (error) => {
@@ -385,5 +410,74 @@ export class MisSolicitudesPage {
     });
   }
 
+
+  private cargarFotosSolicitudes(token: string) {
+
+    for (const solicitud of this.solicitudes) {
+
+      const idFoto = solicitud.idFoto;
+
+      if (idFoto == null) {
+        continue;
+      }
+
+      // Si la imagen ya está cargada, reutilizarla
+      const fotoGuardada = this.fotosCache.get(idFoto);
+
+      if (fotoGuardada) {
+        solicitud.foto = fotoGuardada;
+        continue;
+      }
+
+      // Evitar descargar la misma foto varias veces
+      if (this.fotosEnCarga.has(idFoto)) {
+        continue;
+      }
+
+      this.fotosEnCarga.add(idFoto);
+
+      this.http.get(
+        `/api/v1/fotos/${idFoto}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          },
+          responseType: 'blob'
+        }
+      ).subscribe({
+
+        next: (imagen) => {
+
+          const url = URL.createObjectURL(imagen);
+
+          this.fotosCache.set(idFoto, url);
+          this.fotosEnCarga.delete(idFoto);
+
+          // Actualizar las tarjetas correspondientes
+          for (const s of this.solicitudes) {
+            if (s.idFoto === idFoto) {
+              s.foto = url;
+            }
+          }
+
+          this.cd.detectChanges();
+        },
+
+        error: (error) => {
+          console.error('Error al cargar fotografía:', error);
+          this.fotosEnCarga.delete(idFoto);
+        }
+
+      });
+    }
+  }
+
+  ngOnDestroy() {
+    for (const url of this.fotosCache.values()) {
+      URL.revokeObjectURL(url);
+    }
+
+    this.fotosCache.clear();
+  }
 
 }

@@ -1,44 +1,24 @@
 <ion-content class="pagina-chat">
   <div class="contenido-chat">
+
     <header class="cabecera">
+
       <a class="volver" routerLink="/chats">
         <ion-icon name="arrow-back-outline"></ion-icon>
       </a>
 
-      <!--acceso a perfil publico-->
-      @if (id === '1' || id === '2' ||
-      id === '3' || id === '4') {
-        <a
-          class="enlace-perfil-publico"
-          [routerLink]="['/usuario', id]"
-          [attr.aria-label]="'Ver perfil de ' + nombre">
+      <img
+        class="foto-usuario"
+        [src]="imagen"
+        [alt]="nombre">
 
-          <img
-            class="foto-usuario"
-            [src]="imagen"
-            [alt]="nombre"
-            (error)="fotoNoEncontrada()">
-
-          <div class="informacion-usuario">
-            <h2>{{ nombre }}</h2>
-            <p>Ver perfil público ›</p>
-          </div>
-        </a>
-      } @else {
-        <img
-          class="foto-usuario"
-          [src]="imagen"
-          [alt]="nombre"
-          (error)="fotoNoEncontrada()">
-
-        <div class="informacion-usuario">
-          <h2>{{ nombre }}</h2>
-          <p>Conversación privada</p>
-        </div>
-
-      }
+      <div class="informacion-usuario">
+        <h2>{{ nombre }}</h2>
+        <p>Conversación privada</p>
+      </div>
 
     </header>
+
     <section class="mensajes">
       @for (item of mensajes; track $index) {
         <div
@@ -90,7 +70,7 @@
         </div>
 
         <!--cancelar soli alvaro-->
-        @if (id === '1') {
+        @if (esSolicitante) {
           @if (!confirmarCancelacion) {
             <button
               type="button"
@@ -192,35 +172,40 @@
           </div>
         </div>
 
-        @if (!confirmarFinalizacion) {
-          <button
-            type="button"
-            class="boton-secundario"
-            (click)="prepararFinalizacion()">
-            Marcar como finalizada
-          </button>
-        } @else {
-          <div class="confirmar">
-            <p>
-              ¿Confirmas que el
-              {{ nombreOperacion }}
-              ha terminado correctamente?
-            </p>
-            <div class="botones-confirmar">
-              <button
-                type="button"
-                (click)="cancelarFinalizacion()">
-                Cancelar
-              </button>
 
-              <button
-                type="button"
-                class="confirmar-si"
-                (click)="finalizarOperacion()">
-                Sí, finalizar
-              </button>
+        @if (esPropietario) {
+
+          @if (!confirmarFinalizacion) {
+            <button
+              type="button"
+              class="boton-secundario"
+              (click)="prepararFinalizacion()">
+              Marcar como finalizada
+            </button>
+          } @else {
+            <div class="confirmar">
+              <p>
+                ¿Confirmas que el
+                {{ nombreOperacion }}
+                ha terminado correctamente?
+              </p>
+
+              <div class="botones-confirmar">
+                <button
+                  type="button"
+                  (click)="cancelarFinalizacion()">
+                  Cancelar
+                </button>
+
+                <button
+                  type="button"
+                  class="confirmar-si"
+                  (click)="finalizarOperacion()">
+                  Sí, finalizar
+                </button>
+              </div>
             </div>
-          </div>
+          }
         }
       </section>
     }

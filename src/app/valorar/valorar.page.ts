@@ -1,4 +1,8 @@
 import { Component, inject } from '@angular/core';
+
+import { HttpClient } from '@angular/common/http';
+import { ChangeDetectorRef } from '@angular/core';
+
 import { FormsModule } from '@angular/forms';
 import {
   ActivatedRoute,
@@ -24,6 +28,11 @@ import {
   imports: [IonContent, IonIcon, RouterLink, FormsModule]
 })
 export class ValorarPage {
+
+  private http = inject(HttpClient);
+  private cd = inject(ChangeDetectorRef);
+
+  enviando = false;
 
   private router = inject(Router);
   private ruta = inject(ActivatedRoute);
@@ -59,50 +68,46 @@ export class ValorarPage {
       : '/chats';
   }
 
+
   puntuar(estrella: number) {
-    this.puntuacion = estrella * 2;
+    this.puntuacion = estrella;
     this.error = '';
   }
 
   cambiarPuntuacion(valor: string | number) {
     const numero = Number(valor);
+
     this.puntuacion = Number.isFinite(numero)
-      ? Math.max(0, Math.min(10, numero))
+      ? Math.max(0, Math.min(5, numero))
       : 0;
+
     this.error = '';
   }
 
   estrellaActiva(estrella: number): boolean {
-    return this.puntuacion > (estrella - 1) * 2;
+    return this.puntuacion >= estrella;
   }
 
+
+
   enviarResena() {
-    if (!this.usuarioId) {
-      this.error = 'No se ha identificado al usuario.';
+
+    if (this.enviando) {
       return;
     }
 
-    const operacion = localStorage.getItem(
-      'operacion-finalizada-' + this.usuarioId
-    );
+    // Este identificador corresponde a la solicitud
+    const idSolicitud = Number(this.usuarioId);
+    const idUsuario = sessionStorage.getItem('idUsuario');
+    const token = sessionStorage.getItem('token');
 
-    if (operacion !== 'true') {
-      this.error = 'Primero debes finalizar la operación.';
+    if (!idSolicitud || !idUsuario || !token) {
+      this.error = 'Debes iniciar sesión para valorar.';
       return;
     }
 
-    const clave =
-      'resena-enviada-' + this.usuarioId;
-
-    if (localStorage.getItem(clave) === 'true') {
-      this.error = 'Ya has valorado esta experiencia.';
-      return;
-    }
-
-    if (!Number.isInteger(this.puntuacion) ||
-      this.puntuacion < 1 ||
-      this.puntuacion > 10) {
-      this.error = 'Selecciona una puntuación del 1 al 10.';
+    if (this.puntuacion < 1 || this.puntuacion > 5) {
+      this.error = 'Selecciona una puntuación del 1 al 5.';
       return;
     }
 
@@ -116,37 +121,60 @@ export class ValorarPage {
       return;
     }
 
-    const resena = {
-      id: Date.now(),
-      usuarioId: this.usuarioId,
+    // El backend guarda puntuación y comentario
+    const datos = {
       puntuacion: this.puntuacion,
-      recomendaria: this.recomendaria,
-      comentario: this.comentario.trim(),
-      fecha: new Date().toISOString()
+      comentario:
+        this.comentario.trim() +
+        '\nRecomendación: ' + this.recomendaria
     };
-    let resenas: any[] = [];
-    try {
-      const anteriores = localStorage.getItem(
-        'valoracionesEnviadas'
-      );
 
-      if (anteriores) {
-        const datos = JSON.parse(anteriores);
-        if (Array.isArray(datos)) {
-          resenas = datos;
+    this.error = '';
+    this.enviando = true;
+
+    this.http.post(
+      `/api/v1/solicitudes/${idSolicitud}/valoraciones`,
+      datos,
+      {
+        params: { idUsuario },
+        headers: {
+          Authorization: `Bearer ${token}`
         }
       }
-    } catch (error) {
-      console.error('Error al cargar las reseñas:', error);
-    }
-    resenas.push(resena);
-    localStorage.setItem(
-      'valoracionesEnviadas',
-      JSON.stringify(resenas)
-    );
-    localStorage.setItem(clave, 'true');
-    this.router.navigate(['/resena-correcta'], {
-      queryParams: { usuario: this.usuarioId }
+    ).subscribe({
+
+      next: (respuesta) => {
+
+        console.log('Valoración guardada:', respuesta);
+
+        this.enviando = false;
+
+        // Recordar que este usuario ha valorado la solicitud
+        localStorage.setItem(
+          'resena-enviada-' + idUsuario + '-' + idSolicitud,
+          'true'
+        );
+
+        this.router.navigate(['/resena-correcta'], {
+          queryParams: { usuario: idSolicitud }
+        });
+      },
+
+      error: (error) => {
+
+        console.error('Error al guardar valoración:', error);
+
+        this.enviando = false;
+
+        this.error =
+          error.error?.detail ||
+          error.error?.message ||
+          'No se ha podido guardar la valoración.';
+
+        this.cd.detectChanges();
+      }
+
     });
   }
+
 }
